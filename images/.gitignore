@@ -1,0 +1,24 @@
+# Archivos de entorno
+.env
+
+# Imágenes generadas
+output/
+
+# Archivos de entrada
+input/*.jpg
+input/*.png
+input/*.jpeg
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+# Archivo con el prompt para generación de imágenes
+# Puedes incluir una referencia usando:
+# Referencia: ./input/reference.jpg (opcional)
+# O simplemente:
+# Un cyberpunk cityscape at night with neon lights reflecting on wet streets
+
+Un retrato de un gato robot futurista con estilo de dibujo técnico, fondo blanco sólido, iluminación suave

@@ -1,1 +1,0 @@
-/home/ubuntu/vps-config/CONSUMO-VPS.md.template

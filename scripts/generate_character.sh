@@ -207,14 +207,14 @@ ip_adapter_path = '$IP_ADAPTER_PATH'
 device = '$DEVICE'
 dtype = torch.float16 if '$DTYPE' == 'float16' else torch.float32
 
-prompt = '''2D comic cartoon illustration, Pachetoons-inspired style. Bold black ink outlines with clean, confident linework and subtle hatching for texture. Flat vibrant colors with crisp cel-shading (hard shadows, minimal soft gradients). Expressive, friendly facial features, slightly exaggerated natural proportions, warm skin tones. Isolated on a pure transparent background, no scenery, no text, no drop shadow.
+prompt = '''Authentic 2D European comic book illustration, Franco-Belgian bande dessinée and Pachetoons-inspired editorial comic style. Natural human proportions with slightly stylized realistic comic anatomy, NOT chibi, NOT exaggerated big-head cartoon. Bold, confident black ink linework with delicate hand-drawn hatching, varied line weight, and subtle ink shading. Flat, rich vibrant colors with crisp, hard-edged cel shading, fine cross-hatching for texture, and subtle paper-like ink grain. Friendly, natural expressive facial features, realistic eye-to-head proportions, realistic human anatomy. Completely isolated on a 100% transparent background, no drop shadows, no scenery, no text, no borders.
 
 View: $view
 Subject: $GENERO, $EDAD years old, $ALTURA m tall, $COMPLEXION build, $ETNIA_PELO skin
 Face & Hair: $ESTILO_PELO, ${BARBA:-no facial hair}, $OJOS eyes, $RASGOS, $EXPRESION, looking $MIRADA_HACIA, pose: $POSE
 Outfit: $ROPA, ${ACCESORIOS:-no accessories}'''
 
-negative = '''No background, no Indiana Jones fedora, no explorer jacket, no text, no watermarks, no realistic photo rendering, no 3D CGI.'''
+negative = '''No background, no Indiana Jones fedora, no explorer jacket, no text, no watermarks, no realistic photo rendering, no 3D CGI, chibi, oversized head, giant cartoon eyes, baby proportions, toddlers, preschool cartoon style, toddler drawing, Pixar, Disney, 3D CGI, text, watermarks, frame, background scenery, drop shadow, white outline.'''
 
 # Usar IP-Adapter si hay imagen de referencia
 if '$ref_image' != 'none':

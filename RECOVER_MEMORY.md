@@ -90,13 +90,26 @@ Configura todo el entorno en Vultr L40S:
 - Crea directorios y archivo `.env`
 
 ### `scripts/generate_character.sh`
-Genera imágenes de un personaje por ID:
+Genera imágenes de un personaje por ID usando el **prompt maestro de estilo cómic europeo/editorial** (Franco-Belga, línea clara, NOT chibi):
+
 ```bash
 bash scripts/generate_character.sh P001
 bash scripts/generate_character.sh P006 --views frontal,perfil,cuerpo_entero --steps 25
 bash scripts/generate_character.sh P001 --views character_sheet --steps 25
 ```
+
 Usa IP-Adapter con las referencias de `fotos_referencias` para mantener consistencia entre vistas.
+
+### Estilo visual: Cómic Europeo / Editorial (Pachetoons)
+
+El prompt maestro utiliza el siguiente **STYLE_LOCK** (idéntico en las 200 llamadas para garantizar homogeneidad):
+
+> Authentic 2D European comic book illustration, Franco-Belgian bande dessinée and Pachetoons-inspired editorial comic style. Natural human proportions with slightly stylized realistic comic anatomy, NOT chibi, NOT exaggerated big-head cartoon. Bold, confident black ink linework with delicate hand-drawn hatching, varied line weight, and subtle ink shading. Flat, rich vibrant colors with crisp, hard-edged cel shading, fine cross-hatching for texture, and subtle paper-like ink grain. Friendly, natural expressive facial features, realistic eye-to-head proportions, realistic human anatomy. Completely isolated on a 100% transparent background, no drop shadows, no scenery, no text, no borders.
+
+**NEGATIVE_CONSTRAINTS:**
+No background, no Indiana Jones fedora, no explorer jacket, no text, no watermarks, no realistic photo rendering, no 3D CGI, chibi, oversized head, giant cartoon eyes, baby proportions, toddlers, preschool cartoon style, toddler drawing, Pixar, Disney, 3D CGI, text, watermarks, frame, background scenery, drop shadow, white outline.
+
+**Documentación:** `docs/campos_json_personajes.md` y `docs/poses/enum_poses.md`
 
 ### `--pose <valor_enum>`
 Genera el personaje con una pose específica del enum de poses. Si no se especifica, usa el `pose_default` del JSON del personaje.

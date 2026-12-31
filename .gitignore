@@ -1,0 +1,33 @@
+# Secrets y credenciales
+.env
+.env.local
+*.pem
+*.key
+id_*
+known_hosts
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+venv3/
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datos de imágenes generadas (pueden ser grandes)
+images/output/*.jpg
+images/output/*.png
+images/output/*.webp
+
+# Logs
+*.log
+logs/
+
+# Temporales
+*.tmp
+*.bak

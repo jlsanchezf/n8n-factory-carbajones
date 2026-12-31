@@ -1,0 +1,58 @@
+id,nombre,genero,edad,grupo_edad,etnia_pelo,origen,altura_m,complexion,ojos,estilo_pelo,barba,rasgos_distintivos,expresion_default,ropa,accesorios,vista,foto_referencia,notas
+P001,Lucas,masculino,15,hasta_18,castaño,europeo,1.68,delgado,azul,despeinado,,orejas prominentes,sonrisa,camiseta amarilla con dibujos,gorra negra hacia atrás,frontal,no,Personaje principal
+P002,Lucas,masculino,15,hasta_18,castaño,europeo,1.68,delgado,azul,despeinado,,orejas prominentes,sonrisa,camiseta amarilla con dibujos,gorra negra hacia atrás,perfil,no,Personaje principal
+P003,Lucas,masculino,15,hasta_18,castaño,europeo,1.68,delgado,azul,despeinado,,orejas prominentes,sonrisa,camiseta amarilla con dibujos,gorra negra hacia atrás,cuerpo_entero,no,Personaje principal
+P004,Elena,mujer,34,adulto,moreno,europeo,1.65,atletico,verde,ondulado largo,,lunar en mejilla izquierda,confiada,blazer azul marino sobre camisa blanca,reloj de plata,frontal,no,Personaje principal
+P005,Elena,mujer,34,adulto,moreno,europeo,1.65,atletico,verde,ondulado largo,,lunar en mejilla izquierda,confiada,blazer azul marino sobre camisa blanca,reloj de plata,perfil,no,Personaje principal
+P006,Elena,mujer,34,adulto,moreno,europeo,1.65,atletico,verde,ondulado largo,,lunar en mejilla izquierda,confiada,blazer azul marino sobre camisa blanca,reloj de plata,cuerpo_entero,no,Personaje principal
+P007,Mateo,masculino,67,senior,castaño,europeo,1.78,robusto,marino,peinado hacia atrás,barba gris recortada,arrugas de expresión,sereno,chaqueta de tweed,bastón de madera,frontal,no,Personaje senior
+P008,Mateo,masculino,67,senior,castaño,europeo,1.78,robusto,marino,peinado hacia atrás,barba gris recortada,arrugas de expresión,sereno,chaqueta de tweed,bastón de madera,perfil,no,Personaje senior
+P009,Mateo,masculino,67,senior,castaño,europeo,1.78,robusto,marino,peinado hacia atrás,barba gris recortada,arrugas de expresión,sereno,chaqueta de tweed,bastón de madera,cuerpo_entero,no,Personaje senior
+P010,Sofía,mujer,71,senior,rubio,europeo,1.60,delgado,avellana,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde menta,collar de perlas,frontal,no,Personaje senior
+P011,Sofía,mujer,71,senior,rubio,europeo,1.60,delgado,avellana,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde menta,collar de perlas,perfil,no,Personaje senior
+P012,Sofía,mujer,71,senior,rubio,europeo,1.60,delgado,avellana,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde menta,collar de perlas,cuerpo_entero,no,Personaje senior
+P013,Diego,masculino,28,adulto,moreno,latino,1.82,atletico,marrón,corto y rizado,,cicatriz en ceja izquierda,enérgico,chaleco vaquero sobre camiseta blanca,orejear de aro,frontal,no,Origen latino
+P014,Diego,masculino,28,adulto,moreno,latino,1.82,atletico,marrón,corto y rizado,,cicatriz en ceja izquierda,enérgico,chaleco vaquero sobre camiseta blanca,orejear de aro,perfil,no,Origen latino
+P015,Diego,masculino,28,adulto,moreno,latino,1.82,atletico,marrón,corto y rizado,,cicatriz en ceja izquierda,enérgico,chaleco vaquero sobre camiseta blanca,orejear de aro,cuerpo_entero,no,Origen latino
+P016,Aisha,mujer,42,adulto,castaño,árabe,1.63,curvada,negro,ondulado medio,,lunar en labio superior,calma,hijab verde esmeralda,abaya bordada,pendientes de oro,frontal,sí,Origen árabe, foto real
+P017,Aisha,mujer,42,adulto,castaño,árabe,1.63,curvada,negro,ondulado medio,,lunar en labio superior,calma,hijab verde esmeralda,abaya bordada,pendientes de oro,perfil,sí,Origen árabe, foto real
+P018,Aisha,mujer,42,adulto,castaño,árabe,1.63,curvada,negro,ondulado medio,,lunar en labio superior,calma,hijab verde esmeralda,abaya bordada,pendientes de oro,cuerpo_entero,sí,Origen árabe, foto real
+P019,Karl,masculino,55,senior,rubio,nórdico,1.85,robusto,azul claro,peinado lateral,,nariz recta,serio,camisa de lana gris,pantalón de lona,frontal,no,Origen nórdico
+P020,Karl,masculino,55,senior,rubio,nórdico,1.85,robusto,azul claro,peinado lateral,,nariz recta,serio,camisa de lana gris,pantalón de lona,perfil,no,Origen nórdico
+P021,Karl,masculino,55,senior,rubio,nórdico,1.85,robusto,azul claro,peinado lateral,,nariz recta,serio,camisa de lana gris,pantalón de lona,cuerpo_entero,no,Origen nórdico
+P022,Clara,mujer,12,hasta_18,rubio,europeo,1.50,delgado,azul,trenza de side,,lentes de montura rosa,curiosa,buzo de unicornio,zapatillas de colores,frontal,no,Niña
+P023,Clara,mujer,12,hasta_18,rubio,europeo,1.50,delgado,azul,trenza de side,,lentes de montura rosa,curiosa,buzo de unicornio,zapatillas de colores,perfil,no,Niña
+P024,Clara,mujer,12,hasta_18,rubio,europeo,1.50,delgado,azul,trenza de side,,lentes de montura rosa,curiosa,buzo de unicornio,zapatillas de colores,cuerpo_entero,no,Niña
+P025,Tomás,masculino,17,hasta_18,castaño,europeo,1.75,delgado,marrón,corto texturizado,,mano izquierda en bolsillo,rebelde,camiseta negra,billetera en cadena,frontal,no,Adolescente
+P026,Tomás,masculino,17,hasta_18,castaño,europeo,1.75,delgado,marrón,corto texturizado,,mano izquierda en bolsillo,rebelde,camiseta negra,billetera en cadena,perfil,no,Adolescente
+P027,Tomás,masculino,17,hasta_18,castaño,europeo,1.75,delgado,marrón,corto texturizado,,mano izquierda en bolsillo,rebelde,camiseta negra,billetera en cadena,cuerpo_entero,no,Adolescente
+P028,Lucía,mujer,39,adulto,moreno,europeo,1.68,atletico,marrón,medio recogido,,aretes pequeños,profesional,vestido tubo verde esmeralda,tacones negros,frontal,no,Adulto
+P029,Lucía,mujer,39,adulto,moreno,europeo,1.68,atletico,marrón,medio recogido,,aretes pequeños,profesional,vestido tubo verde esmeralda,tacones negros,perfil,no,Adulto
+P030,Lucía,mujer,39,adulto,moreno,europeo,1.68,atletico,marrón,medio recogido,,aretes pequeños,profesional,vestido tubo verde esmeralda,tacones negros,cuerpo_entero,no,Adulto
+P031,Andrés,masculino,45,senior,castaño,europeo,1.80,robusto,avellana,corto clásico,,frente despejada,serio,americana gris,pantalón de vestir,frontal,no,Adulto senior
+P032,Andrés,masculino,45,senior,castaño,europeo,1.80,robusto,avellana,corto clásico,,frente despejada,serio,americana gris,pantalón de vestir,perfil,no,Adulto senior
+P033,Andrés,masculino,45,senior,castaño,europeo,1.80,robusto,avellana,corto clásico,,frente despejada,serio,americana gris,pantalón de vestir,cuerpo_entero,no,Adulto senior
+P034,Carmen,mujer,68,senior,castaño,europeo,1.62,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto beige,collar de perlas,frontal,no,Senior
+P035,Carmen,mujer,68,senior,castaño,europeo,1.62,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto beige,collar de perlas,perfil,no,Senior
+P036,Carmen,mujer,68,senior,castaño,europeo,1.62,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto beige,collar de perlas,cuerpo_entero,no,Senior
+P037,Amir,masculino,31,adulto,moreno,árabe,1.79,atletico,marrón,corto y negro,,sonrisa abierta,amistoso,thobe blanco,gatra negra,frontal,sí,Origen árabe, foto real
+P038,Amir,masculino,31,adulto,moreno,árabe,1.79,atletico,marrón,corto y negro,,sonrisa abierta,amistoso,thobe blanco,gatra negra,perfil,sí,Origen árabe, foto real
+P039,Amir,masculino,31,adulto,moreno,árabe,1.79,atletico,marrón,corto y negro,,sonrisa abierta,amistoso,thobe blanco,gatra negra,cuerpo_entero,sí,Origen árabe, foto real
+P040,Yuki,mujer,26,adulto,rubio,asiático,1.58,delgado,marro,recto largo con flequillo,,lentes redondos,dulce,kimono moderno azul,obi rojo,frontal,sí,Asiático, foto real
+P041,Yuki,mujer,26,adulto,rubio,asiático,1.58,delgado,marro,recto largo con flequillo,,lentes redondos,dulce,kimono moderno azul,obi rojo,perfil,sí,Asiático, foto real
+P042,Yuki,mujer,26,adulto,rubio,asiático,1.58,delgado,marro,recto largo con flequillo,,lentes redondos,dulce,kimono moderno azul,obi rojo,cuerpo_entero,sí,Asiático, foto real
+P043,Bruno,masculino,52,senior,pelirrojo,europeo,1.76,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de cuadros,chaleco de lana,frontal,no,Pelirrojo
+P044,Bruno,masculino,52,senior,pelirrojo,europeo,1.76,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de cuadros,chaleco de lana,perfil,no,Pelirrojo
+P045,Bruno,masculino,52,senior,pelirrojo,europeo,1.76,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de cuadros,chaleco de lana,cuerpo_entero,no,Pelirrojo
+P046,Isabel,mujer,41,adulto,moreno,europeo,1.66,atletico,marrón,medio moño,,pendiente de aro grande,segura,traje pantalón gris,bolso de cuero,frontal,no,Adulto
+P047,Isabel,mujer,41,adulto,moreno,europeo,1.66,atletico,marrón,medio moño,,pendiente de aro grande,segura,traje pantalón gris,bolso de cuero,perfil,no,Adulto
+P048,Isabel,mujer,41,adulto,moreno,europeo,1.66,atletico,marrón,medio moño,,pendiente de aro grande,segura,traje pantalón gris,bolso de cuero,cuerpo_entero,no,Adulto
+P049,Julián,masculino,23,adulto,castaño,europeo,1.83,delgado,marrón,ondulado medio,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,frontal,no,Joven adulto
+P050,Julián,masculino,23,adulto,castaño,europeo,1.83,delgado,marrón,ondulado medio,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,perfil,no,Joven adulto
+P051,Julián,masculino,23,adulto,castaño,europeo,1.83,delgado,marrón,ondulado medio,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,cuerpo_entero,no,Joven adulto
+P052,Marta,mujer,59,senior,castaño,europeo,1.61,delgado,verde,corto bob,,peinada hacia un lado,tranquila,blusa floral,foulard de seda,frontal,no,Senior
+P053,Marta,mujer,59,senior,castaño,europeo,1.61,delgado,verde,corto bob,,peinada hacia un lado,tranquila,blusa floral,foulard de seda,perfil,no,Senior
+P054,Marta,mujer,59,senior,castaño,europeo,1.61,delgado,verde,corto bob,,peinada hacia un lado,tranquila,blusa floral,foulard de seda,cuerpo_entero,no,Senior
+P055,Omar,masculino,19,hasta_18,moreno,árabe,1.78,delgado,marrón,corto y liso,,sonrisa alegre,amigo,chaqueta vaquera,zapatillas blancas,frontal,sí,Joven, foto real
+P056,Omar,masculino,19,hasta_18,moreno,árabe,1.78,delgado,marrón,corto y liso,,sonrisa alegre,amigo,chaqueta vaquera,zapatillas blancas,perfil,sí,Joven, foto real
+P057,Omar,masculino,19,hasta_18,moreno,árabe,1.78,delgado,marrón,corto y liso,,sonrisa alegre,amigo,chaqueta vaquera,zapatillas blancas,cuerpo_entero,sí,Joven, foto real

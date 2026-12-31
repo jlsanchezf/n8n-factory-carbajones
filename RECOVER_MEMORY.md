@@ -69,6 +69,8 @@ git clone -b master git@github.com:jlsanchezf/n8n-factory-carbajones.git ~/carba
 | `foto_referencia` | string | SÍ | `"sí"` o `"no"` |
 | `notas` | string | NO | Notas adicionales |
 | `fotos_referencias` | string | NO | Rutas separadas por `\|` | `"img/frente.jpg\|img/perfil.jpg"` |
+| `mirada_hacia` | string | SÍ | `"izquierda"`, `"derecha"`, `"frente"` |
+| `pose_default` | string | SÍ | Ver `docs/poses/enum_poses.md` | `"frontal_neutral"`, `"entrevista_escucha"`, etc. |
 | `metadata` | objeto | NO | Metadatos administrativos |
 
 ### Estadísticas rápidas (55 personajes)
@@ -96,7 +98,57 @@ bash scripts/generate_character.sh P001 --views character_sheet --steps 25
 ```
 Usa IP-Adapter con las referencias de `fotos_referencias` para mantener consistencia entre vistas.
 
+### `--pose <valor_enum>`
+Genera el personaje con una pose específica del enum de poses. Si no se especifica, usa el `pose_default` del JSON del personaje.
+
+Poses disponibles:
+- `frontal_neutral` — Mirando al frente, expresión neutral (referencia principal)
+- `perfil_izquierda` / `perfil_derecha` — Perfiles laterales para animación
+- `entrevista_escucha` — Escuchando, inclinado hacia el interlocutor (mira a izquierda)
+- `entrevista_habla` — Hablando, gesticulando (mira a izquierda)
+- `entrevista_piensa` — Mano en barbilla, reflexivo
+- `entrevista_asiente` — Asentimiento suave
+- `entrevista_sonrisa` — Sonrisa amable
+- `sentado_relax` — Sentado, relajado
+- `de_pie_brazos_cruzados` — Actitud segura, brazos cruzados
+- `caminando` — En medio de un paso
+- `manos_en_bolsillos` — Casual, manos en bolsillos
+
+Cada pose tiene su propio archivo `.md` en `docs/poses/` que explica exactamente qué implica en el prompt.
+
+Ejemplos:
+```bash
+bash scripts/generate_character.sh P001 --pose entrevista_escucha --views frontal
+bash scripts/generate_character.sh P002 --pose perfil_izquierda --views perfil
+bash scripts/generate_character.sh P001 --pose caminando --views cuerpo_entero
+```
+
+**Nota para entrevistas:** Lucas (P001, periodista) tiene `mirada_hacia=derecha` y `pose_default=frontal_neutral`. Los personajes entrevistados tienen `mirada_hacia=izquierda` y `pose_default=entrevista_escucha` (u otra pose de entrevista), para que en el montaje final se miren entre sí naturalmente.
+
 ---
+
+## 📄 Sistema de Poses (Enum)
+
+Los archivos `.md` individuales en `docs/poses/` documentan cada pose:
+
+| Archivo | Pose | Uso |
+|---------|------|-----|
+| `enum_poses.md` | Catálogo completo | Lista todas las poses válidas |
+| `frontal_neutral.md` | Referencia base | Vista principal, ancla de identidad |
+| `perfil_izquierda.md` | Perfil izquierdo | Vistas laterales |
+| `perfil_derecha.md` | Perfil derecho | Vistas laterales opuestas |
+| `entrevista_escucha.md` | Entrevista - escuchar | Personaje entrevistado escuchando |
+| `entrevista_habla.md` | Entrevista - hablar | Personaje entrevistado hablando |
+| `entrevista_piensa.md` | Entrevista - pensar | Reflexión antes de responder |
+| `entrevista_asiente.md` | Entrevista - asentir | Confirmación, acuerdo |
+| `entrevista_sonrisa.md` | Entrevista - sonreír | Saludo, momento positivo |
+| `sentado_relax.md` | Sentado relajado | Cafetería, banco, sala de espera |
+| `de_pie_brazos_cruzados.md` | Brazos cruzados | Actitud segura, autoridad |
+| `caminando.md` | Caminando | Escenas de calle, tránsito |
+| `manos_en_bolsillos.md` | Manos en bolsillos | Postura casual, informal |
+
+---
+
 
 ## 🖼️ Páginas del POC en Wiki.js
 

@@ -1,0 +1,11 @@
+id,nombre,especie,raza,tamaño,color_pelo,ojos,edad,personalidad,accesorio,vista,foto_referencia,notas
+M001,Toby,perro,Labrador Retriever,grande,dorado,marrón,5,amigable,collar rojo,frontal,no,Mascota principal
+M002,Toby,perro,Labrador Retriever,grande,dorado,marrón,5,amigable,collar rojo,cuerpo_entero,no,Mascota principal
+M003,Luna,perro,Border Collie,mediano,negro y blanco,azul,3,inteligente,pañuelo azul,frontal,no,Mascota principal
+M004,Luna,perro,Border Collie,mediano,negro y blanco,azul,3,inteligente,pañuelo azul,cuerpo_entero,no,Mascota principal
+M005,Max,perro,Bulldog Francés,pequeño,atigrado,marrón,2,travieso,arnés negro,frontal,no,Mascota secundaria
+M006,Max,perro,Bulldog Francés,pequeño,atigrado,marrón,2,travieso,arnés negro,cuerpo_entero,no,Mascota secundaria
+M007,Bella,perro,Golden Retriever,grande,dorado,marrón,4,dulce,collar con dije,frontal,no,Mascota secundaria
+M008,Bella,perro,Golden Retriever,grande,dorado,marrón,4,dulce,collar con dije,cuerpo_entero,no,Mascota secundaria
+M009,Michi,gato,Siamés,pequeño,crema y marrón,azul,6,independiente,campanita,frontal,no,Mascota gato
+M010,Michi,gato,Siamés,pequeño,crema y marrón,azul,6,independiente,campanita,cuerpo_entero,no,Mascota gato

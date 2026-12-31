@@ -1,56 +1,56 @@
-id,nombre,genero,edad,grupo_edad,etnia_pelo,origen,altura_m,complexion,ojos,estilo_pelo,barba,rasgos_distintivos,expresion_default,ropa,accesorios,vistas_sugeridas,foto_referencia,notas
-P001,Lucas,masculino,15,hasta_18,castaño,europeo,1.68,delgado,azul,despeinado,,orejas prominentes,sonrisa,camiseta amarilla con dibujos,gorra negra hacia atrás,frontal,perfil,cuerpo_entero,no,Personaje principal
-P002,Elena,mujer,34,adulto,moreno,europeo,1.65,atletico,verde,ondulado largo,,lunar en mejilla izquierda,confiada,blazer azul marino sobre camisa blanca,reloj de plata,frontal,perfil,cuerpo_entero,no,Personaje principal
-P003,Mateo,masculino,67,senior,castaño,europeo,1.78,robusto,marino,peinado hacia atrás,barba gris recortada,arrugas de expresión,sereno,chaqueta de tweed,bastón de madera,frontal,perfil,cuerpo_entero,no,Personaje senior
-P004,Sofía,mujer,71,senior,rubio,europeo,1.60,delgado,avellana,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde menta,collar de perlas,frontal,perfil,cuerpo_entero,no,Personaje senior
-P005,Diego,masculino,28,adulto,moreno,latino,1.82,atletico,marrón,corto y rizado,,cicatriz en ceja izquierda,enérgico,chaleco vaquero sobre camiseta blanca,orejear de aro,frontal,perfil,cuerpo_entero,no,Origen latino
-P006,Aisha,mujer,42,adulto,castaño,árabe,1.63,curvada,negro,ondulado medio,,lunar en labio superior,calma,hijab verde esmeralda,abaya bordada,pendientes de oro,frontal,perfil,cuerpo_entero,sí,Origen árabe, foto real
-P007,Karl,masculino,55,senior,rubio,nórdico,1.85,robusto,azul claro,peinado lateral,,nariz recta,serio,camisa de lana gris,pantalón de lona,frontal,perfil,cuerpo_entero,no,Origen nórdico
-P008,Clara,mujer,12,hasta_18,rubio,europeo,1.50,delgado,azul,trenza de side,,lentes de montura rosa,curiosa,buzo de unicornio,zapatillas de colores,frontal,perfil,cuerpo_entero,no,Niña
-P009,Tomás,masculino,17,hasta_18,castaño,europeo,1.75,delgado,marrón,corto texturizado,,mano izquierda en bolsillo,rebelde,camiseta negra,billetera en cadena,frontal,perfil,cuerpo_entero,no,Adolescente
-P010,Lucía,mujer,39,adulto,moreno,europeo,1.68,atletico,marrón,medio recogido,,aretes pequeños,profesional,vestido tubo verde esmeralda,tacones negros,frontal,perfil,cuerpo_entero,no,Adulto
-P011,Andrés,masculino,45,senior,castaño,europeo,1.80,robusto,avellana,corto clásico,,frente despejada,serio,americana gris,pantalón de vestir,frontal,perfil,cuerpo_entero,no,Adulto senior
-P012,Carmen,mujer,68,senior,castaño,europeo,1.62,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto beige,collar de perlas,frontal,perfil,cuerpo_entero,no,Senior
-P013,Amir,masculino,31,adulto,moreno,árabe,1.79,atletico,marrón,corto y negro,,sonrisa abierta,amistoso,thobe blanco,gatra negra,frontal,perfil,cuerpo_entero,sí,Origen árabe, foto real
-P014,Yuki,mujer,26,adulto,rubio,asiático,1.58,delgado,marro,recto largo con flequillo,,lentes redondos,dulce,kimono moderno azul,obi rojo,frontal,perfil,cuerpo_entero,sí,Asiático, foto real
-P015,Bruno,masculino,52,senior,pelirrojo,europeo,1.76,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de cuadros,chaleco de lana,frontal,perfil,cuerpo_entero,no,Pelirrojo
-P016,Isabel,mujer,41,adulto,moreno,europeo,1.66,atletico,marrón,medio moño,,pendiente de aro grande,segura,traje pantalón gris,bolso de cuero,frontal,perfil,cuerpo_entero,no,Adulto
-P017,Julián,masculino,23,adulto,castaño,europeo,1.83,delgado,marrón,ondulado medio,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,frontal,perfil,cuerpo_entero,no,Joven adulto
-P018,Marta,mujer,59,senior,castaño,europeo,1.61,delgado,verde,corto bob,,peinada hacia un lado,tranquila,blusa floral,foulard de seda,frontal,perfil,cuerpo_entero,no,Senior
-P019,Omar,masculino,19,hasta_18,moreno,árabe,1.78,delgado,marrón,corto y liso,,sonrisa alegre,amigo,chaqueta vaquera,zapatillas blancas,frontal,perfil,cuerpo_entero,sí,Joven, foto real
-P020,Valeria,mujer,30,adulto,moreno,europeo,1.64,delgado,marrón,ondulado largo,,pendientes de perla,elegante,vestido rojo,bolso de mano,frontal,perfil,cuerpo_entero,no,Adulto
-P021,Rubén,masculino,40,senior,castaño,europeo,1.78,robusto,azul,corto con patillas,,frente ancha,serio,camisa de manga larga,cinturón de cuero,frontal,perfil,cuerpo_entero,no,Adulto senior
-P022,Paula,mujer,22,hasta_18,rubio,europeo,1.60,delgado,azul,trenza suelta,,lunas en mejillas,alegría,camiseta blanca,vaqueros rotos,frontal,perfil,cuerpo_entero,no,Joven adulto
-P023,Héctor,masculino,14,hasta_18,castaño,europeo,1.65,delgado,marrón,corto despeinado,,nariz chata,curioso,camiseta de fútbol,zapatillas,frontal,perfil,cuerpo_entero,no,Niño
-P024,Rosa,mujer,73,senior,rubio,europeo,1.58,delgado,avellana,trenza baja,,gafas de montura gruesa,amable,chal de lana,bolso de mimbre,frontal,perfil,cuerpo_entero,no,Senior
-P025,Leo,masculino,35,adulto,pelirrojo,europeo,1.80,atletico,verde,corto y rojo,,barba incipiente,seguro,camiseta negra,billetera en mano,frontal,perfil,cuerpo_entero,no,Pelirrojo
-P026,Inés,mujer,48,adulto,castaño,europeo,1.67,atletico,marrón,medio recogido,,aretes pequeños,seria,blusa blanca,pantalón negro,frontal,perfil,cuerpo_entero,no,Adulto
-P027,Samuel,masculino,60,senior,moreno,europeo,1.75,robusto,marrón,calvo,,bigote gris,sabio,chaqueta de cuero,reloj,frontal,perfil,cuerpo_entero,no,Senior
-P028,Lucía,mujer,16,hasta_18,moreno,europeo,1.62,delgado,marro,largo y liso,,arete en nariz,rebelde,camiseta de banda,minifalda,frontal,perfil,cuerpo_entero,no,Adolescente
-P029,Pablo,masculino,32,adulto,castaño,europeo,1.77,atletico,avellana,corto clásico,,sonrisa segura,amable,chaqueta vaquera,gafas de sol,frontal,perfil,cuerpo_entero,no,Adulto
-P030,Silvia,mujer,55,senior,rubio,europeo,1.63,delgado,azul,corto bob,,collar de perlas,tranquila,abrigo beige,guantes de cuero,frontal,perfil,cuerpo_entero,no,Senior
-P031,Diego,masculino,10,hasta_18,rubio,europeo,1.45,delgado,azul,corto y liso,,lunas en frente,curioso,camiseta de dinosaurio,zapatillas de luces,frontal,perfil,cuerpo_entero,no,Niño
-P032,Elena,mujer,45,senior,moreno,europeo,1.66,atletico,verde,ondulado medio,,aretes de oro,segura,traje de chaqueta,cartera,frontal,perfil,cuerpo_entero,no,Adulto senior
-P033,Martín,masculino,27,adulto,moreno,europeo,1.81,delgado,marrón,ondulado medio,,sonrisa abierta,amistoso,sudadera gris,mochila,frontal,perfil,cuerpo_entero,no,Joven adulto
-P034,Carla,mujer,38,adulto,castaño,europeo,1.64,atletico,marrón,medio moño,,gafas de sol,profesional,vestido negro,tacones,frontal,perfil,cuerpo_entero,no,Adulto
-P035,Jorge,masculino,65,senior,castaño,europeo,1.72,robusto,marrón,calvo y barba blanca,,cejas pobladas,sabio,suéter de lana,bastón,frontal,perfil,cuerpo_entero,no,Senior
-P036,Ana,mujer,29,adulto,rubio,europeo,1.65,delgado,azul,largo y ondulado,,lunar en labio,sonriente,blusa de flores,falda midi,frontal,perfil,cuerpo_entero,no,Joven adulto
-P037,Carlos,masculino,50,senior,pelirrojo,europeo,1.74,robusto,avellana,corto y rojo,,frente despejada,serio,camisa de cuadros,chaleco,frontal,perfil,cuerpo_entero,no,Pelirrojo
-P038,Nuria,mujer,44,adulto,moreno,europeo,1.68,atletico,marrón,corto y liso,,aretes de plata,segura,traje gris,cinturón,frontal,perfil,cuerpo_entero,no,Adulto
-P039,Álvaro,masculino,21,hasta_18,castaño,europeo,1.79,delgado,marrón,corto y texturizado,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,frontal,perfil,cuerpo_entero,no,Joven adulto
-P040,Teresa,mujer,62,senior,castaño,europeo,1.60,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto,collar,frontal,perfil,cuerpo_entero,no,Senior
-P041,Antonio,masculino,47,senior,moreno,europeo,1.76,robusto,marrón,corto clásico,,nariz recta,serio,americana azul,pantalón de vestir,frontal,perfil,cuerpo_entero,no,Adulto senior
-P042,Laura,mujer,33,adulto,rubio,europeo,1.62,delgado,azul,largo y liso,,pendientes pequeños,dulce,vestido de punto,botas,frontal,perfil,cuerpo_entero,no,Joven adulto
-P043,Miguel,masculino,58,senior,pelirrojo,europeo,1.75,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de lana,pantalón de tweed,frontal,perfil,cuerpo_entero,no,Pelirrojo
-P044,Sara,mujer,25,adulto,castaño,europeo,1.66,delgado,marrón,ondulado largo,,aretes pequeños,enérgica,top deportivo,leggings,frontal,perfil,cuerpo_entero,no,Joven adulto
-P045,Francisco,masculino,39,adulto,castaño,europeo,1.78,atletico,marrón,corto y liso,,sonrisa segura,amable,camisa vaquera,vaqueros,frontal,perfil,cuerpo_entero,no,Adulto
-P046,Carolina,mujer,51,senior,moreno,europeo,1.64,atletico,verde,corto bob,,collar de plata,segura,blusa de seda,pantalón de pinzas,frontal,perfil,cuerpo_entero,no,Adulto senior
-P047,Ricardo,masculino,36,adulto,castaño,europeo,1.77,delgado,avellana,corto clásico,,barba recortada,serio,chaqueta de cuero,gafas,frontal,perfil,cuerpo_entero,no,Adulto
-P048,Beatriz,mujer,70,senior,rubio,europeo,1.59,delgado,azul,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde,collar de perlas,frontal,perfil,cuerpo_entero,no,Senior
-P049,Andrés,masculino,13,hasta_18,castaño,europeo,1.60,delgado,marrón,corto despeinado,,sonrisa alegre,curioso,camiseta de tirantes,bermudas,frontal,perfil,cuerpo_entero,no,Niño
-P050,Victoria,mujer,43,adulto,moreno,europeo,1.67,atletico,marrón,medio recogido,,aretes de oro,segura,vestido tubo,tacones,frontal,perfil,cuerpo_entero,no,Adulto
-P051,Gabriel,masculino,24,adulto,rubio,europeo,1.82,delgado,azul,corto y liso,,sonrisa abierta,amistoso,camiseta blanca,vaqueros,frontal,perfil,cuerpo_entero,no,Joven adulto
-P052,Mónica,mujer,37,adulto,castaño,europeo,1.65,delgado,marrón,medio moño,,pendiente de aro,seria,blusa blanca,falda lápiz,frontal,perfil,cuerpo_entero,no,Adulto
-P053,Ramón,masculino,66,senior,pelirrojo,europeo,1.70,robusto,avellana,corto y rojo,,bigote blanco,sabio,chaqueta de tweed,sombrero,frontal,perfil,cuerpo_entero,no,Pelirrojo
-P054,Patricia,mujer,31,adulto,castaño,europeo,1.63,delgado,avellana,ondulado medio,,lentes de montura fina,profesional,vestido gris,bolso de cuero,frontal,perfil,cuerpo_entero,no,Joven adulto
-P055,Javier,masculino,46,senior,moreno,europeo,1.74,robusto,marrón,corto clásico,,frente ancha,serio,camisa de manga larga,pantalón de lona,frontal,perfil,cuerpo_entero,no,Adulto senior
+id,nombre,genero,edad,grupo_edad,etnia_pelo,origen,altura_m,complexion,ojos,estilo_pelo,barba,rasgos_distintivos,expresion_default,ropa,accesorios,vistas_sugeridas,foto_referencia,notas,fotos_referencias
+P001,Lucas,masculino,15,hasta_18,castaño,europeo,1.68,delgado,azul,despeinado,,orejas prominentes,sonrisa,camiseta amarilla con dibujos,gorra negra hacia atrás,"frontal,perfil,cuerpo_entero",no,Personaje principal,
+P002,Elena,mujer,34,adulto,moreno,europeo,1.65,atletico,verde,ondulado largo,,lunar en mejilla izquierda,confiada,blazer azul marino sobre camisa blanca,reloj de plata,"frontal,perfil,cuerpo_entero",no,Personaje principal,
+P003,Mateo,masculino,67,senior,castaño,europeo,1.78,robusto,marino,peinado hacia atrás,barba gris recortada,arrugas de expresión,sereno,chaqueta de tweed,bastón de madera,"frontal,perfil,cuerpo_entero",no,Personaje senior,
+P004,Sofía,mujer,71,senior,rubio,europeo,1.60,delgado,avellana,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde menta,collar de perlas,"frontal,perfil,cuerpo_entero",no,Personaje senior,
+P005,Diego,masculino,28,adulto,moreno,latino,1.82,atletico,marrón,corto y rizado,,cicatriz en ceja izquierda,enérgico,chaleco vaquero sobre camiseta blanca,orejear de aro,"frontal,perfil,cuerpo_entero",no,Origen latino,
+P006,Aisha,mujer,42,adulto,castaño,árabe,1.63,curvada,negro,ondulado medio,,lunar en labio superior,calma,hijab verde esmeralda,pendientes de oro,"frontal,perfil,cuerpo_entero",sí,"Origen árabe, foto real",images/input/referencias/P006_frente.jpg|images/input/referencias/P006_perfil.jpg|images/input/referencias/P006_cuerpo.jpg
+P007,Karl,masculino,55,senior,rubio,nórdico,1.85,robusto,azul claro,peinado lateral,,nariz recta,serio,camisa de lana gris,pantalón de lona,"frontal,perfil,cuerpo_entero",no,Origen nórdico,
+P008,Clara,mujer,12,hasta_18,rubio,europeo,1.50,delgado,azul,trenza de side,,lentes de montura rosa,curiosa,buzo de unicornio,zapatillas de colores,"frontal,perfil,cuerpo_entero",no,Niña,
+P009,Tomás,masculino,17,hasta_18,castaño,europeo,1.75,delgado,marrón,corto texturizado,,mano izquierda en bolsillo,rebelde,camiseta negra,billetera en cadena,"frontal,perfil,cuerpo_entero",no,Adolescente,
+P010,Lucía,mujer,39,adulto,moreno,europeo,1.68,atletico,marrón,medio recogido,,aretes pequeños,profesional,vestido tubo verde esmeralda,tacones negros,"frontal,perfil,cuerpo_entero",no,Adulto,
+P011,Andrés,masculino,45,senior,castaño,europeo,1.80,robusto,avellana,corto clásico,,frente despejada,serio,americana gris,pantalón de vestir,"frontal,perfil,cuerpo_entero",no,Adulto senior,
+P012,Carmen,mujer,68,senior,castaño,europeo,1.62,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto beige,collar de perlas,"frontal,perfil,cuerpo_entero",no,Senior,
+P013,Amir,masculino,31,adulto,moreno,árabe,1.79,atletico,marrón,corto y negro,,sonrisa abierta,amistoso,thobe blanco,gatra negra,"frontal,perfil,cuerpo_entero",sí,"Origen árabe, foto real",images/input/referencias/P013_frente.jpg|images/input/referencias/P013_perfil.jpg|images/input/referencias/P013_cuerpo.jpg
+P014,Yuki,mujer,26,adulto,rubio,asiático,1.58,delgado,marro,recto largo con flequillo,,lentes redondos,dulce,kimono moderno azul,obi rojo,"frontal,perfil,cuerpo_entero",sí,"Asiático, foto real",images/input/referencias/P014_frente.jpg|images/input/referencias/P014_perfil.jpg|images/input/referencias/P014_cuerpo.jpg
+P015,Bruno,masculino,52,senior,pelirrojo,europeo,1.76,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de cuadros,chaleco de lana,"frontal,perfil,cuerpo_entero",no,Pelirrojo,
+P016,Isabel,mujer,41,adulto,moreno,europeo,1.66,atletico,marrón,medio moño,,pendiente de aro grande,segura,traje pantalón gris,bolso de cuero,"frontal,perfil,cuerpo_entero",no,Adulto,
+P017,Julián,masculino,23,adulto,castaño,europeo,1.83,delgado,marrón,ondulado medio,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P018,Marta,mujer,59,senior,castaño,europeo,1.61,delgado,verde,corto bob,,peinada hacia un lado,tranquila,blusa floral,foulard de seda,"frontal,perfil,cuerpo_entero",no,Senior,
+P019,Omar,masculino,19,hasta_18,moreno,árabe,1.78,delgado,marrón,corto y liso,,sonrisa alegre,amigo,chaqueta vaquera,zapatillas blancas,"frontal,perfil,cuerpo_entero",sí,"Joven, foto real",images/input/referencias/P019_frente.jpg|images/input/referencias/P019_perfil.jpg|images/input/referencias/P019_cuerpo.jpg
+P020,Valeria,mujer,30,adulto,moreno,europeo,1.64,delgado,marrón,ondulado largo,,pendientes de perla,elegante,vestido rojo,bolso de mano,"frontal,perfil,cuerpo_entero",no,Adulto,
+P021,Rubén,masculino,40,senior,castaño,europeo,1.78,robusto,azul,corto con patillas,,frente ancha,serio,camisa de manga larga,cinturón de cuero,"frontal,perfil,cuerpo_entero",no,Adulto senior,
+P022,Paula,mujer,22,hasta_18,rubio,europeo,1.60,delgado,azul,trenza suelta,,lunas en mejillas,alegría,camiseta blanca,vaqueros rotos,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P023,Héctor,masculino,14,hasta_18,castaño,europeo,1.65,delgado,marrón,corto despeinado,,nariz chata,curioso,camiseta de fútbol,zapatillas,"frontal,perfil,cuerpo_entero",no,Niño,
+P024,Rosa,mujer,73,senior,rubio,europeo,1.58,delgado,avellana,trenza baja,,gafas de montura gruesa,amable,chal de lana,bolso de mimbre,"frontal,perfil,cuerpo_entero",no,Senior,
+P025,Leo,masculino,35,pelirrojo,europeo,1.80,atletico,verde,corto y rojo,,barba incipiente,seguro,camiseta negra,billetera en mano,"frontal,perfil,cuerpo_entero",no,Pelirrojo,
+P026,Inés,mujer,48,adulto,castaño,europeo,1.67,atletico,marrón,medio recogido,,aretes pequeños,seria,blusa blanca,pantalón negro,"frontal,perfil,cuerpo_entero",no,Adulto,
+P027,Samuel,masculino,60,senior,moreno,europeo,1.75,robusto,marrón,calvo,bigote gris,sabio,chaqueta de cuero,reloj,"frontal,perfil,cuerpo_entero",no,Senior,
+P028,Lucía,mujer,16,hasta_18,moreno,europeo,1.62,delgado,marro,largo y liso,,arete en nariz,rebelde,camiseta de banda,minifalda,"frontal,perfil,cuerpo_entero",no,Adolescente,
+P029,Pablo,masculino,32,adulto,castaño,europeo,1.77,atletico,avellana,corto clásico,,sonrisa segura,amable,chaqueta vaquera,gafas de sol,"frontal,perfil,cuerpo_entero",no,Adulto,
+P030,Silvia,mujer,55,senior,rubio,europeo,1.63,delgado,azul,corto bob,,collar de perlas,tranquila,abrigo beige,guantes de cuero,"frontal,perfil,cuerpo_entero",no,Senior,
+P031,Diego,masculino,10,hasta_18,rubio,europeo,1.45,delgado,azul,corto y liso,,lunas en frente,curioso,camiseta de dinosaurio,zapatillas de luces,"frontal,perfil,cuerpo_entero",no,Niño,
+P032,Elena,mujer,45,senior,moreno,europeo,1.66,atletico,verde,ondulado medio,,aretes de oro,segura,traje de chaqueta,cartera,"frontal,perfil,cuerpo_entero",no,Adulto senior,
+P033,Martín,masculino,27,adulto,moreno,europeo,1.81,delgado,marrón,ondulado medio,,sonrisa abierta,amistoso,sudadera gris,mochila,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P034,Carla,mujer,38,adulto,castaño,europeo,1.64,atletico,marrón,medio moño,,gafas de sol,profesional,vestido negro,tacones,"frontal,perfil,cuerpo_entero",no,Adulto,
+P035,Jorge,masculino,65,senior,castaño,europeo,1.72,robusto,marrón,calvo y barba blanca,,cejas pobladas,sabio,suéter de lana,bastón,"frontal,perfil,cuerpo_entero",no,Senior,
+P036,Ana,mujer,29,adulto,rubio,europeo,1.65,delgado,azul,largo y ondulado,,lunar en labio,sonriente,blusa de flores,falda midi,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P037,Carlos,masculino,50,pelirrojo,europeo,1.74,robusto,avellana,corto y rojo,,frente despejada,serio,camisa de cuadros,chaleco,"frontal,perfil,cuerpo_entero",no,Pelirrojo,
+P038,Nuria,mujer,44,adulto,moreno,europeo,1.68,atletico,marrón,corto y liso,,aretes de plata,segura,traje gris,cinturón,"frontal,perfil,cuerpo_entero",no,Adulto,
+P039,Álvaro,masculino,21,hasta_18,castaño,europeo,1.79,delgado,marrón,corto y texturizado,,sonrisa tímida,tímido,sudadera con capeta,basket zapatillas,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P040,Teresa,mujer,62,senior,castaño,europeo,1.60,delgado,avellana,corto rizado,,gafas de lectura,amable,chaqueta de punto,collar,"frontal,perfil,cuerpo_entero",no,Senior,
+P041,Antonio,masculino,47,senior,moreno,europeo,1.76,robusto,marrón,corto clásico,,nariz recta,serio,americana azul,pantalón de vestir,"frontal,perfil,cuerpo_entero",no,Adulto senior,
+P042,Laura,mujer,33,adulto,rubio,europeo,1.62,delgado,azul,largo y liso,,pendientes pequeños,dulce,vestido de punto,botas,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P043,Miguel,masculino,58,senior,pelirrojo,europeo,1.75,robusto,avellana,corto y rojo,,pecas en nariz,serio,camisa de lana,pantalón de tweed,"frontal,perfil,cuerpo_entero",no,Pelirrojo,
+P044,Sara,mujer,25,adulto,castaño,europeo,1.66,delgado,marrón,ondulado largo,,aretes pequeños,enérgica,top deportivo,leggings,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P045,Francisco,masculino,39,adulto,castaño,europeo,1.78,atletico,marrón,corto y liso,,sonrisa segura,amable,camisa vaquera,vaqueros,"frontal,perfil,cuerpo_entero",no,Adulto,
+P046,Carolina,mujer,51,senior,moreno,europeo,1.64,atletico,verde,corto bob,,collar de plata,segura,blusa de seda,pantalón de pinzas,"frontal,perfil,cuerpo_entero",no,Adulto senior,
+P047,Ricardo,masculino,36,adulto,castaño,europeo,1.77,delgado,avellana,corto clásico,,barba recortada,serio,chaqueta de cuero,gafas,"frontal,perfil,cuerpo_entero",no,Adulto,
+P048,Beatriz,mujer,70,senior,rubio,europeo,1.59,delgado,azul,trenza suelta,,gafas de montura fina,sonrisa suave,cardigan verde,collar de perlas,"frontal,perfil,cuerpo_entero",no,Senior,
+P049,Andrés,masculino,13,hasta_18,castaño,europeo,1.60,delgado,marrón,corto despeinado,,sonrisa alegre,curioso,camiseta de tirantes,bermudas,"frontal,perfil,cuerpo_entero",no,Niño,
+P050,Victoria,mujer,43,adulto,moreno,europeo,1.67,atletico,marrón,medio recogido,,aretes de oro,segura,vestido tubo,tacones,"frontal,perfil,cuerpo_entero",no,Adulto,
+P051,Gabriel,masculino,24,adulto,rubio,europeo,1.82,delgado,azul,corto y liso,,sonrisa abierta,amistoso,camiseta blanca,vaqueros,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P052,Mónica,mujer,37,adulto,castaño,europeo,1.65,delgado,marrón,medio moño,,pendiente de aro,seria,blusa blanca,falda lápiz,"frontal,perfil,cuerpo_entero",no,Adulto,
+P053,Ramón,masculino,66,senior,pelirrojo,europeo,1.70,robusto,avellana,corto y rojo,,bigote blanco,sabio,chaqueta de tweed,sombrero,"frontal,perfil,cuerpo_entero",no,Pelirrojo,
+P054,Patricia,mujer,31,adulto,castaño,europeo,1.63,delgado,avellana,ondulado medio,,lentes de montura fina,profesional,vestido gris,bolso de cuero,"frontal,perfil,cuerpo_entero",no,Joven adulto,
+P055,Javier,masculino,46,senior,moreno,europeo,1.74,robusto,marrón,corto clásico,,frente ancha,serio,camisa de manga larga,pantalón de lona,"frontal,perfil,cuerpo_entero",no,Adulto senior,

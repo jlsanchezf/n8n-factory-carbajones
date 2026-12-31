@@ -8,15 +8,17 @@
 # Ejemplos:
 #   bash scripts/generate_character.sh P001
 #   bash scripts/generate_character.sh P001 --views frontal,perfil,cuerpo_entero,character_sheet
-#   bash scripts/generate_character.sh P001 --steps 30
+#   bash scripts/generate_character.sh P006 --views frontal,perfil,cuerpo_entero --steps 25
 #
 # Qué hace:
 #   1. Lee el CSV de personajes (poc/poc-1-carbajones/personajes_plantilla_unicos.csv)
 #   2. Busca el personaje por ID
-#   3. Construye el prompt maestro con las variables del personaje
-#   4. Genera las vistas solicitadas con SDXL 1.0 + IP-Adapter
-#   5. Guarda las imágenes en images/output/<ID>/
-#   6. Guarda un archivo meta.json con metadatos de la generación
+#   3. Lee las rutas de fotos de referencia (columna fotos_referencias, separadas por |)
+#   4. Construye el prompt maestro con las variables del personaje
+#   5. Genera las vistas solicitadas con SDXL 1.0 + IP-Adapter
+#   6. Usa la referencia correspondiente para cada vista (frente→ref frente, perfil→ref perfil, etc.)
+#   7. Guarda las imágenes en images/output/<ID>/
+#   8. Guarda un archivo meta.json con metadatos de la generación
 ###############################################################################
 set -euo pipefail
 
@@ -30,14 +32,13 @@ if [ ! -d "venv" ]; then
     echo "ERROR: Entorno virtual no encontrado. Ejecuta primero scripts/setup_vultr.sh"
     exit 1
 fi
-# shellcheck disable=SC1091
+# shellcheck disable=SC1090
 source venv/bin/activate
 
 # -----------------------------------------------------------------------------
 # Cargar variables de entorno
 # -----------------------------------------------------------------------------
 if [ -f ".env" ]; then
-    # shellcheck disable=SC1090
     set -a
     . .env
     set +a
@@ -51,6 +52,7 @@ IP_ADAPTER_PATH="${IP_ADAPTER_PATH:-./models/ip-adapter/ip-adapter-plus_sdxl_vit
 OUTPUT_DIR="${OUTPUT_DIR:-./images/output}"
 INPUT_DIR="${INPUT_DIR:-./images/input}"
 REFERENCIAS_DIR="${REFERENCIAS_DIR:-./images/input/referencias}"
+LORA_DIR="${LORA_DIR:-./models/lora}"
 DEVICE="${DEVICE:-cuda}"
 DTYPE="${DTYPE:-float16}"
 
@@ -67,18 +69,12 @@ IP_ADAPTER_SCALE="0.8"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --views)
-            VIEWS="$2"; shift 2 ;;
-        --steps)
-            STEPS="$2"; shift 2 ;;
-        --guidance-scale)
-            GUIDANCE_SCALE="$2"; shift 2 ;;
-        --ip-adapter-scale)
-            IP_ADAPTER_SCALE="$2"; shift 2 ;;
-        -*)
-            echo "Opción desconocida: $1"; exit 1 ;;
-        *)
-            CHARACTER_ID="$1"; shift ;;
+        --views)     VIEWS="$2"; shift 2 ;;
+        --steps)     STEPS="$2"; shift 2 ;;
+        --guidance-scale) GUIDANCE_SCALE="$2"; shift 2 ;;
+        --ip-adapter-scale) IP_ADAPTER_SCALE="$2"; shift 2 ;;
+        -*)          echo "Opción desconocida: $1"; exit 1 ;;
+        *)           CHARACTER_ID="$1"; shift ;;
     esac
 done
 
@@ -90,12 +86,12 @@ if [ -z "$CHARACTER_ID" ]; then
     echo "Ejemplos:"
     echo "  $0 P001"
     echo "  $0 P001 --views frontal,perfil,cuerpo_entero"
-    echo "  $0 P001 --views character_sheet --steps 25"
+    echo "  $0 P006 --views character_sheet --steps 25"
     exit 1
 fi
 
 # -----------------------------------------------------------------------------
-# Verificar que el CSV existe
+# Verificar CSV
 # -----------------------------------------------------------------------------
 if [ ! -f "$CSV_FILE" ]; then
     echo "ERROR: No se encuentra el CSV de personajes: $CSV_FILE"
@@ -103,7 +99,7 @@ if [ ! -f "$CSV_FILE" ]; then
 fi
 
 # -----------------------------------------------------------------------------
-# Buscar el personaje en el CSV
+# Buscar el personaje en el CSV (usando awk para manejar el ID en primera columna)
 # -----------------------------------------------------------------------------
 echo "Buscando personaje $CHARACTER_ID en $CSV_FILE..."
 
@@ -114,11 +110,13 @@ if [ -z "$CHARACTER_LINE" ]; then
     exit 1
 fi
 
-echo "Personaje encontrado: $CHARACTER_LINE"
+echo "Personaje encontrado."
 
 # -----------------------------------------------------------------------------
-# Extraer campos del CSV (usando awk para manejar comas dentro de campos)
-# Los campos son: id,nombre,genero,edad,grupo_edad,etnia_pelo,origen,altura_m,complexion,ojos,estilo_pelo,barba,rasgos_distintivos,expresion_default,ropa,accesorios,vistas_sugeridas,foto_referencia,notas
+# Extraer campos del CSV (20 columnas, separados por coma)
+# Columnas: id,nombre,genero,edad,grupo_edad,etnia_pelo,origen,altura_m,complexion,
+#           ojos,estilo_pelo,barba,rasgos_distintivos,expresion_default,ropa,
+#           accesorios,vistas_sugeridas,foto_referencia,notas,fotos_referencias
 # -----------------------------------------------------------------------------
 ID=$(echo "$CHARACTER_LINE" | awk -F',' '{print $1}')
 NOMBRE=$(echo "$CHARACTER_LINE" | awk -F',' '{print $2}')
@@ -139,6 +137,23 @@ ACCESORIOS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $16}')
 VISTAS_SUGERIDAS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $17}')
 FOTO_REFERENCIA=$(echo "$CHARACTER_LINE" | awk -F',' '{print $18}')
 NOTAS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $19}')
+FOTOS_REFERENCIAS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $20}')
+
+# Procesar fotos de referencia (separadas por |)
+REF_FRONTAL=""
+REF_PERFIL=""
+REF_CUERPO=""
+if [ -n "$FOTOS_REFERENCIAS" ]; then
+    IFS='|' read -ra REF_ARRAY <<< "$FOTOS_REFERENCIAS"
+    for i in "${!REF_ARRAY[@]}"; do
+        ref_path="${REF_ARRAY[$i]}"
+        case $i in
+            0) REF_FRONTAL="$ref_path" ;;
+            1) REF_PERFIL="$ref_path" ;;
+            2) REF_CUERPO="$ref_path" ;;
+        esac
+    done
+fi
 
 echo "============================================================"
 echo "  PERSONAJE: $NOMBRE ($ID)"
@@ -156,7 +171,10 @@ echo "  Rasgos:        $RASGOS"
 echo "  Expresión:     $EXPRESION"
 echo "  Ropa:          $ROPA"
 echo "  Accesorios:    ${ACCESORIOS:-ninguno}"
-echo "  Foto ref:      $FOTO_REFERENCIA"
+echo "  Foto ref CSV:  $FOTO_REFERENCIA"
+echo "  Ref frontal:   ${REF_FRONTAL:-ninguna}"
+echo "  Ref perfil:    ${REF_PERFIL:-ninguna}"
+echo "  Ref cuerpo:    ${REF_CUERPO:-ninguna}"
 echo "  Notas:         $NOTAS"
 echo "============================================================"
 echo ""
@@ -183,15 +201,13 @@ import sys
 import torch
 from diffusers import DiffusionPipeline, StableDiffusionXLIPAdapterPipeline
 from diffusers.utils import load_image
-from PIL import Image
-import os
 
 model_path = '$MODEL_PATH'
 ip_adapter_path = '$IP_ADAPTER_PATH'
 device = '$DEVICE'
 dtype = torch.float16 if '$DTYPE' == 'float16' else torch.float32
 
-prompt = '''2D comic comic cartoon illustration, Pachetoons-inspired style. Bold black ink outlines with clean, confident linework and subtle hatching for texture. Flat vibrant colors with crisp cel-shading (hard shadows, minimal soft gradients). Expressive, friendly facial features, slightly exaggerated natural proportions, warm skin tones. Isolated on a pure transparent background, no scenery, no text, no drop shadow.
+prompt = '''2D comic cartoon illustration, Pachetoons-inspired style. Bold black ink outlines with clean, confident linework and subtle hatching for texture. Flat vibrant colors with crisp cel-shading (hard shadows, minimal soft gradients). Expressive, friendly facial features, slightly exaggerated natural proportions, warm skin tones. Isolated on a pure transparent background, no scenery, no text, no drop shadow.
 
 View: $view
 Subject: $GENERO, $EDAD years old, $ALTURA m tall, $COMPLEXION build, $ETNIA_PELO skin
@@ -201,26 +217,44 @@ Outfit: $ROPA, ${ACCESORIOS:-no accessories}'''
 negative = '''No background, no Indiana Jones fedora, no explorer jacket, no text, no watermarks, no realistic photo rendering, no 3D CGI.'''
 
 # Usar IP-Adapter si hay imagen de referencia
-if '$ref_image' != 'none' and os.path.exists('$ref_image'):
-    print('  Usando IP-Adapter con referencia: $ref_image')
-    pipe = StableDiffusionXLIPAdapterPipeline.from_pretrained(
-        model_path,
-        torch_dtype=dtype,
-        use_safetensors=True,
-        variant='fp16' if '$DTYPE' == 'float16' else None
-    ).to(device)
-    pipe.load_ip_adapter(ip_adapter_path)
-    ref_img = load_image('$ref_image')
-    image = pipe(
-        prompt=prompt,
-        negative_prompt=negative,
-        ip_adapter_image=ref_img,
-        ip_adapter_scale=$ip_scale,
-        num_inference_steps=$STEPS,
-        guidance_scale=$GUIDANCE_SCALE,
-        width=1024,
-        height=1024
-    ).images[0]
+if '$ref_image' != 'none':
+    import os
+    if os.path.exists('$ref_image'):
+        print('  Usando IP-Adapter con referencia: $ref_image')
+        pipe = StableDiffusionXLIPAdapterPipeline.from_pretrained(
+            model_path,
+            torch_dtype=dtype,
+            use_safetensors=True,
+            variant='fp16' if '$DTYPE' == 'float16' else None
+        ).to(device)
+        pipe.load_ip_adapter(ip_adapter_path)
+        ref_img = load_image('$ref_image')
+        image = pipe(
+            prompt=prompt,
+            negative_prompt=negative,
+            ip_adapter_image=ref_img,
+            ip_adapter_scale=$ip_scale,
+            num_inference_steps=$STEPS,
+            guidance_scale=$GUIDANCE_SCALE,
+            width=1024,
+            height=1024
+        ).images[0]
+    else:
+        print('  Referencia no encontrada: $ref_image (generando sin IP-Adapter)')
+        pipe = DiffusionPipeline.from_pretrained(
+            model_path,
+            torch_dtype=dtype,
+            use_safetensors=True,
+            variant='fp16' if '$DTYPE' == 'float16' else None
+        ).to(device)
+        image = pipe(
+            prompt=prompt,
+            negative_prompt=negative,
+            num_inference_steps=$STEPS,
+            guidance_scale=$GUIDANCE_SCALE,
+            width=1024,
+            height=1024
+        ).images[0]
 else:
     print('  Generación sin referencia (texto únicamente)')
     pipe = DiffusionPipeline.from_pretrained(
@@ -255,31 +289,25 @@ print('  Guardado: $output_file')
 # -----------------------------------------------------------------------------
 IFS=',' read -ra VIEW_ARRAY <<< "$VIEWS"
 
-# Primera vista: generar sin referencia (o con foto de referencia externa si existe)
-FIRST_VIEW="${VIEW_ARRAY[0]}"
-REF_IMAGE="none"
-
-# Si hay foto de referencia externa, usarla para la primera vista
-if [ "$FOTO_REFERENCIA" = "sí" ] || [ "$FOTO_REFERENCIA" = "si" ]; then
-    REF_FILE="$REFERENCIAS_DIR/${ID}_frente.jpg"
-    if [ -f "$REF_FILE" ]; then
-        REF_IMAGE="$REF_FILE"
-        echo "Usando foto de referencia externa: $REF_IMAGE"
-    else
-        echo "ADVERTENCIA: Foto de referencia marcada como sí pero no se encuentra: $REF_FILE"
-        echo "  Se generará sin referencia visual."
-    fi
-fi
-
-# Contador para IP-Adapter (la primera imagen generada se usa como referencia para las siguientes)
+# Primera imagen generada se usará como referencia para las vistas posteriores
+# si no hay referencia específica para esa vista
 FIRST_OUTPUT=""
 
 for view in "${VIEW_ARRAY[@]}"; do
     case "$view" in
         frontal)
             OUTPUT_FILE="$CHAR_OUTPUT_DIR/${ID}_frontal.png"
+            # Usar referencia de frente si existe, si no la primera referencia disponible
+            REF_TO_USE="${REF_FRONTAL:-none}"
+            if [ "$REF_TO_USE" = "none" ] && [ -n "$REF_PERFIL" ]; then
+                REF_TO_USE="$REF_PERFIL"
+            fi
+            if [ "$REF_TO_USE" = "none" ] && [ -n "$REF_CUERPO" ]; then
+                REF_TO_USE="$REF_CUERPO"
+            fi
+
             if [ -z "$FIRST_OUTPUT" ]; then
-                generate_image "front-facing bust portrait" "$REF_IMAGE" "$OUTPUT_FILE" "0.0"
+                generate_image "front-facing bust portrait" "$REF_TO_USE" "$OUTPUT_FILE" "0.0"
                 FIRST_OUTPUT="$OUTPUT_FILE"
             else
                 generate_image "front-facing bust portrait" "$FIRST_OUTPUT" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
@@ -287,11 +315,19 @@ for view in "${VIEW_ARRAY[@]}"; do
             ;;
         perfil)
             OUTPUT_FILE="$CHAR_OUTPUT_DIR/${ID}_perfil.png"
-            generate_image "strict left-side profile bust" "$FIRST_OUTPUT" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
+            REF_TO_USE="${REF_PERFIL:-none}"
+            if [ "$REF_TO_USE" = "none" ] && [ -n "$REF_FRONTAL" ]; then
+                REF_TO_USE="$REF_FRONTAL"
+            fi
+            generate_image "strict left-side profile bust" "$REF_TO_USE" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
             ;;
         cuerpo_entero)
             OUTPUT_FILE="$CHAR_OUTPUT_DIR/${ID}_cuerpo_entero.png"
-            generate_image "full-body standing pose" "$FIRST_OUTPUT" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
+            REF_TO_USE="${REF_CUERPO:-none}"
+            if [ "$REF_TO_USE" = "none" ] && [ -n "$REF_FRONTAL" ]; then
+                REF_TO_USE="$REF_FRONTAL"
+            fi
+            generate_image "full-body standing pose" "$REF_TO_USE" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
             ;;
         character_sheet)
             OUTPUT_FILE="$CHAR_OUTPUT_DIR/${ID}_character_sheet.png"
@@ -309,6 +345,11 @@ done
 META_FILE="$CHAR_OUTPUT_DIR/meta.json"
 python3 -c "
 import json, datetime, os
+
+refs = {}
+if '$REF_FRONTAL' != '': refs['frontal'] = '$REF_FRONTAL'
+if '$REF_PERFIL' != '': refs['perfil'] = '$REF_PERFIL'
+if '$REF_CUERPO' != '': refs['cuerpo_entero'] = '$REF_CUERPO'
 
 meta = {
     'character_id': '$ID',
@@ -328,6 +369,8 @@ meta = {
     'ropa': '$ROPA',
     'accesorios': '${ACCESORIOS:-}',
     'foto_referencia': '$FOTO_REFERENCIA',
+    'fotos_referencias': '$FOTOS_REFERENCIAS',
+    'referencias_usadas': refs,
     'notas': '$NOTAS',
     'modelo_usado': 'stabilityai/stable-diffusion-xl-base-1.0',
     'ip_adapter_usado': true,
@@ -353,7 +396,7 @@ print('Meta guardado: $META_FILE')
 echo ""
 echo "============================================================"
 echo "  GENERACIÓN COMPLETADA PARA $NOMBRE ($ID)"
-echo "==========================================================="
+echo "============================================================"
 echo "  Directorio de salida: $CHAR_OUTPUT_DIR"
 echo "  Archivos generados:"
 ls -la "$CHAR_OUTPUT_DIR/" 2>/dev/null | grep -v '^total' | awk '{print "    " $NF}'

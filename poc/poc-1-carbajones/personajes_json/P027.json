@@ -19,7 +19,7 @@
   "foto_referencia": "Senior",
   "notas": null,
   "fotos_referencias": "izquierda",
-  "mirada_hacia": null,
+  "mirada_hacia": "entrevista_escucha",
   "metadata": {
     "fuente": "personajes_plantilla_unicos.csv",
     "version": "1.0",

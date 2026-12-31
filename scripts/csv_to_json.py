@@ -48,6 +48,7 @@ COLUMN_MAP = {
     "notas": "notas",
     "fotos_referencias": "fotos_referencias",
     "mirada_hacia": "mirada_hacia",
+    "pose_default": "pose_default",
 }
 
 # Campos numéricos que deben convertirse a int/float

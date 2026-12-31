@@ -70,20 +70,26 @@ while [[ $# -gt 0 ]]; do
         --steps)     STEPS="$2"; shift 2 ;;
         --guidance-scale) GUIDANCE_SCALE="$2"; shift 2 ;;
         --ip-adapter-scale) IP_ADAPTER_SCALE="$2"; shift 2 ;;
+        --pose)      POSE="$2"; shift 2 ;;
         -*)          echo "Opción desconocida: $1"; exit 1 ;;
         *)           CHARACTER_ID="$1"; shift ;;
     esac
 done
 
+# Si no se especifica --pose, usar el pose_default del JSON
+POSE="${POSE:-$POSE_DEFAULT}"
+
 if [ -z "$CHARACTER_ID" ]; then
     echo "Uso: $0 <ID_PERSONAJE> [--views <vistas>] [--steps <n>]"
     echo ""
     echo "Vistas disponibles: frontal, perfil, cuerpo_entero, character_sheet"
+    echo "Poses disponibles: frontal_neutral, perfil_izquierda, perfil_derecha, entrevista_escucha, entrevista_habla, entrevista_piensa, entrevista_asiente, entrevista_sonrisa, sentado_relax, de_pie_brazos_cruzados, caminando, manos_en_bolsillos"
     echo ""
     echo "Ejemplos:"
     echo "  $0 P001"
     echo "  $0 P001 --views frontal,perfil,cuerpo_entero"
     echo "  $0 P006 --views character_sheet --steps 25"
+    echo "  $0 P002 --pose entrevista_escucha --views frontal"
     exit 1
 fi
 
@@ -169,6 +175,7 @@ echo "  Ref perfil:    ${REF_PERFIL:-ninguna}"
 echo "  Ref cuerpo:    ${REF_CUERPO:-ninguna}"
 echo "  Notas:         $NOTAS"
 echo "  Mirada hacia:  $MIRADA_HACIA"
+echo "  Pose por defecto: $POSE_DEFAULT"
 echo "============================================================"
 echo ""
 
@@ -204,7 +211,7 @@ prompt = '''2D comic cartoon illustration, Pachetoons-inspired style. Bold black
 
 View: $view
 Subject: $GENERO, $EDAD years old, $ALTURA m tall, $COMPLEXION build, $ETNIA_PELO skin
-Face & Hair: $ESTILO_PELO, ${BARBA:-no facial hair}, $OJOS eyes, $RASGOS, $EXPRESION, looking $MIRADA_HACIA
+Face & Hair: $ESTILO_PELO, ${BARBA:-no facial hair}, $OJOS eyes, $RASGOS, $EXPRESION, looking $MIRADA_HACIA, pose: $POSE
 Outfit: $ROPA, ${ACCESORIOS:-no accessories}'''
 
 negative = '''No background, no Indiana Jones fedora, no explorer jacket, no text, no watermarks, no realistic photo rendering, no 3D CGI.'''

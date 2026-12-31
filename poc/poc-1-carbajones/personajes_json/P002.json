@@ -1,0 +1,43 @@
+{
+  "id": "P002",
+  "nombre": "Elena",
+  "genero": "mujer",
+  "edad": 34,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "moreno",
+  "origen": "europeo",
+  "altura_m": 1.65,
+  "complexion": "atletico",
+  "ojos": "verde",
+  "estilo_pelo": "ondulado largo",
+  "barba": null,
+  "rasgos_distintivos": "lunar en mejilla izquierda",
+  "expresion_default": "confiada",
+  "ropa": "blazer azul marino sobre camisa blanca",
+  "accesorios": "reloj de plata",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Personaje principal",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

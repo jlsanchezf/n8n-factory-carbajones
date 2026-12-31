@@ -1,0 +1,43 @@
+{
+  "id": "P015",
+  "nombre": "Bruno",
+  "genero": "masculino",
+  "edad": 52,
+  "grupo_edad": "senior",
+  "etnia_pelo": "pelirrojo",
+  "origen": "europeo",
+  "altura_m": 1.76,
+  "complexion": "robusto",
+  "ojos": "avellana",
+  "estilo_pelo": "corto y rojo",
+  "barba": null,
+  "rasgos_distintivos": "pecas en nariz",
+  "expresion_default": "serio",
+  "ropa": "camisa de cuadros",
+  "accesorios": "chaleco de lana",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Pelirrojo",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

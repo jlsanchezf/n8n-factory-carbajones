@@ -1,0 +1,43 @@
+{
+  "id": "P014",
+  "nombre": "Yuki",
+  "genero": "mujer",
+  "edad": 26,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "rubio",
+  "origen": "asiático",
+  "altura_m": 1.58,
+  "complexion": "delgado",
+  "ojos": "marro",
+  "estilo_pelo": "recto largo con flequillo",
+  "barba": null,
+  "rasgos_distintivos": "lentes redondos",
+  "expresion_default": "dulce",
+  "ropa": "kimono moderno azul",
+  "accesorios": "obi rojo",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "sí",
+  "notas": "Asiático, foto real",
+  "fotos_referencias": "images/input/referencias/P014_frente.jpg|images/input/referencias/P014_perfil.jpg|images/input/referencias/P014_cuerpo.jpg",
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

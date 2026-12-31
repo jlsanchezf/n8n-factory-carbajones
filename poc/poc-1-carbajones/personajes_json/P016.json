@@ -1,0 +1,43 @@
+{
+  "id": "P016",
+  "nombre": "Isabel",
+  "genero": "mujer",
+  "edad": 41,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "moreno",
+  "origen": "europeo",
+  "altura_m": 1.66,
+  "complexion": "atletico",
+  "ojos": "marrón",
+  "estilo_pelo": "medio moño",
+  "barba": null,
+  "rasgos_distintivos": "pendiente de aro grande",
+  "expresion_default": "segura",
+  "ropa": "traje pantalón gris",
+  "accesorios": "bolso de cuero",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Adulto",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

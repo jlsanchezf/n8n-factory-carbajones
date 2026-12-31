@@ -1,0 +1,43 @@
+{
+  "id": "P012",
+  "nombre": "Carmen",
+  "genero": "mujer",
+  "edad": 68,
+  "grupo_edad": "senior",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.62,
+  "complexion": "delgado",
+  "ojos": "avellana",
+  "estilo_pelo": "corto rizado",
+  "barba": null,
+  "rasgos_distintivos": "gafas de lectura",
+  "expresion_default": "amable",
+  "ropa": "chaqueta de punto beige",
+  "accesorios": "collar de perlas",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Senior",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

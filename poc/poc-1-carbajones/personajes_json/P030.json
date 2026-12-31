@@ -1,0 +1,43 @@
+{
+  "id": "P030",
+  "nombre": "Silvia",
+  "genero": "mujer",
+  "edad": 55,
+  "grupo_edad": "senior",
+  "etnia_pelo": "rubio",
+  "origen": "europeo",
+  "altura_m": 1.63,
+  "complexion": "delgado",
+  "ojos": "azul",
+  "estilo_pelo": "corto bob",
+  "barba": null,
+  "rasgos_distintivos": "collar de perlas",
+  "expresion_default": "tranquila",
+  "ropa": "abrigo beige",
+  "accesorios": "guantes de cuero",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Senior",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

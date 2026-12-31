@@ -1,0 +1,43 @@
+{
+  "id": "P051",
+  "nombre": "Gabriel",
+  "genero": "masculino",
+  "edad": 24,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "rubio",
+  "origen": "europeo",
+  "altura_m": 1.82,
+  "complexion": "delgado",
+  "ojos": "azul",
+  "estilo_pelo": "corto y liso",
+  "barba": null,
+  "rasgos_distintivos": "sonrisa abierta",
+  "expresion_default": "amistoso",
+  "ropa": "camiseta blanca",
+  "accesorios": "vaqueros",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Joven adulto",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

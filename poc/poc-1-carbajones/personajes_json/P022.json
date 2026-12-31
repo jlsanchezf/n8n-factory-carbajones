@@ -1,0 +1,43 @@
+{
+  "id": "P022",
+  "nombre": "Paula",
+  "genero": "mujer",
+  "edad": 22,
+  "grupo_edad": "hasta_18",
+  "etnia_pelo": "rubio",
+  "origen": "europeo",
+  "altura_m": 1.6,
+  "complexion": "delgado",
+  "ojos": "azul",
+  "estilo_pelo": "trenza suelta",
+  "barba": null,
+  "rasgos_distintivos": "lunas en mejillas",
+  "expresion_default": "alegría",
+  "ropa": "camiseta blanca",
+  "accesorios": "vaqueros rotos",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Joven adulto",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

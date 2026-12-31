@@ -1,0 +1,43 @@
+{
+  "id": "P054",
+  "nombre": "Patricia",
+  "genero": "mujer",
+  "edad": 31,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.63,
+  "complexion": "delgado",
+  "ojos": "avellana",
+  "estilo_pelo": "ondulado medio",
+  "barba": null,
+  "rasgos_distintivos": "lentes de montura fina",
+  "expresion_default": "profesional",
+  "ropa": "vestido gris",
+  "accesorios": "bolso de cuero",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Joven adulto",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "P023",
+  "nombre": "Héctor",
+  "genero": "masculino",
+  "edad": 14,
+  "grupo_edad": "hasta_18",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.65,
+  "complexion": "delgado",
+  "ojos": "marrón",
+  "estilo_pelo": "corto despeinado",
+  "barba": null,
+  "rasgos_distintivos": "nariz chata",
+  "expresion_default": "curioso",
+  "ropa": "camiseta de fútbol",
+  "accesorios": "zapatillas",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Niño",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

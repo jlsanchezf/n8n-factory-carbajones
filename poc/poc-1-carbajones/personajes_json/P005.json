@@ -1,0 +1,43 @@
+{
+  "id": "P005",
+  "nombre": "Diego",
+  "genero": "masculino",
+  "edad": 28,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "moreno",
+  "origen": "latino",
+  "altura_m": 1.82,
+  "complexion": "atletico",
+  "ojos": "marrón",
+  "estilo_pelo": "corto y rizado",
+  "barba": null,
+  "rasgos_distintivos": "cicatriz en ceja izquierda",
+  "expresion_default": "enérgico",
+  "ropa": "chaleco vaquero sobre camiseta blanca",
+  "accesorios": "orejear de aro",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Origen latino",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

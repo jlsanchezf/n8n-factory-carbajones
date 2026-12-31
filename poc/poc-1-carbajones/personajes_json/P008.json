@@ -1,0 +1,43 @@
+{
+  "id": "P008",
+  "nombre": "Clara",
+  "genero": "mujer",
+  "edad": 12,
+  "grupo_edad": "hasta_18",
+  "etnia_pelo": "rubio",
+  "origen": "europeo",
+  "altura_m": 1.5,
+  "complexion": "delgado",
+  "ojos": "azul",
+  "estilo_pelo": "trenza de side",
+  "barba": null,
+  "rasgos_distintivos": "lentes de montura rosa",
+  "expresion_default": "curiosa",
+  "ropa": "buzo de unicornio",
+  "accesorios": "zapatillas de colores",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Niña",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "P004",
+  "nombre": "Sofía",
+  "genero": "mujer",
+  "edad": 71,
+  "grupo_edad": "senior",
+  "etnia_pelo": "rubio",
+  "origen": "europeo",
+  "altura_m": 1.6,
+  "complexion": "delgado",
+  "ojos": "avellana",
+  "estilo_pelo": "trenza suelta",
+  "barba": null,
+  "rasgos_distintivos": "gafas de montura fina",
+  "expresion_default": "sonrisa suave",
+  "ropa": "cardigan verde menta",
+  "accesorios": "collar de perlas",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Personaje senior",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

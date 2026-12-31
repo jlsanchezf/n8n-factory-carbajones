@@ -1,0 +1,43 @@
+{
+  "id": "P032",
+  "nombre": "Elena",
+  "genero": "mujer",
+  "edad": 45,
+  "grupo_edad": "senior",
+  "etnia_pelo": "moreno",
+  "origen": "europeo",
+  "altura_m": 1.66,
+  "complexion": "atletico",
+  "ojos": "verde",
+  "estilo_pelo": "ondulado medio",
+  "barba": null,
+  "rasgos_distintivos": "aretes de oro",
+  "expresion_default": "segura",
+  "ropa": "traje de chaqueta",
+  "accesorios": "cartera",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Adulto senior",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

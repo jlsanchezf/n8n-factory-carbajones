@@ -1,0 +1,43 @@
+{
+  "id": "P049",
+  "nombre": "Andrés",
+  "genero": "masculino",
+  "edad": 13,
+  "grupo_edad": "hasta_18",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.6,
+  "complexion": "delgado",
+  "ojos": "marrón",
+  "estilo_pelo": "corto despeinado",
+  "barba": null,
+  "rasgos_distintivos": "sonrisa alegre",
+  "expresion_default": "curioso",
+  "ropa": "camiseta de tirantes",
+  "accesorios": "bermudas",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Niño",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

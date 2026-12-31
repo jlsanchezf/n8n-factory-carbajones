@@ -11,14 +11,13 @@
 #   bash scripts/generate_character.sh P006 --views frontal,perfil,cuerpo_entero --steps 25
 #
 # Qué hace:
-#   1. Lee el CSV de personajes (poc/poc-1-carbajones/personajes_plantilla_unicos.csv)
-#   2. Busca el personaje por ID
-#   3. Lee las rutas de fotos de referencia (columna fotos_referencias, separadas por |)
-#   4. Construye el prompt maestro con las variables del personaje
-#   5. Genera las vistas solicitadas con SDXL 1.0 + IP-Adapter
-#   6. Usa la referencia correspondiente para cada vista (frente→ref frente, perfil→ref perfil, etc.)
-#   7. Guarda las imágenes en images/output/<ID>/
-#   8. Guarda un archivo meta.json con metadatos de la generación
+#   1. Lee el JSON del personaje en poc/poc-1-carbajones/personajes_json/<ID>.json
+#   2. Construye el prompt maestro con las variables del personaje
+#   3. Lee las rutas de fotos de referencia del campo fotos_referencias (separadas por |)
+#   4. Genera las vistas solicitadas con SDXL 1.0 + IP-Adapter
+#   5. Usa la referencia correspondiente para cada vista (frente→ref frente, perfil→ref perfil, etc.)
+#   6. Guarda las imágenes en images/output/<ID>/
+#   7. Guarda un archivo meta.json con metadatos de la generación
 ###############################################################################
 set -euo pipefail
 
@@ -50,13 +49,11 @@ fi
 MODEL_PATH="${MODEL_PATH:-./models/sdxl-base-1.0}"
 IP_ADAPTER_PATH="${IP_ADAPTER_PATH:-./models/ip-adapter/ip-adapter-plus_sdxl_vit-h.safetensors}"
 OUTPUT_DIR="${OUTPUT_DIR:-./images/output}"
-INPUT_DIR="${INPUT_DIR:-./images/input}"
 REFERENCIAS_DIR="${REFERENCIAS_DIR:-./images/input/referencias}"
-LORA_DIR="${LORA_DIR:-./models/lora}"
 DEVICE="${DEVICE:-cuda}"
 DTYPE="${DTYPE:-float16}"
 
-CSV_FILE="poc/poc-1-carbajones/personajes_plantilla_unicos.csv"
+JSON_DIR="poc/poc-1-carbajones/personajes_json"
 
 # -----------------------------------------------------------------------------
 # Parsear argumentos
@@ -91,70 +88,65 @@ if [ -z "$CHARACTER_ID" ]; then
 fi
 
 # -----------------------------------------------------------------------------
-# Verificar CSV
+# Leer JSON del personaje
 # -----------------------------------------------------------------------------
-if [ ! -f "$CSV_FILE" ]; then
-    echo "ERROR: No se encuentra el CSV de personajes: $CSV_FILE"
+JSON_FILE="$JSON_DIR/${CHARACTER_ID}.json"
+
+if [ ! -f "$JSON_FILE" ]; then
+    echo "ERROR: No se encuentra el JSON del personaje: $JSON_FILE"
+    echo "  Ejecuta primero: python3 scripts/csv_to_json.py"
     exit 1
 fi
 
+echo "Leyendo personaje: $JSON_FILE"
+
+# Extraer campos del JSON usando python3 (más robusto que awk para JSON)
+eval "$(python3 -c "
+import json, sys
+
+with open('$JSON_FILE', 'r', encoding='utf-8') as f:
+    p = json.load(f)
+
+# Imprimir variables de shell con escape apropiado
+def shell_val(v):
+    if v is None:
+        return ''
+    return str(v).replace(\"'\", \"'\\''\")
+
+print(f\"ID='{shell_val(p.get('id',''))}\"\")
+print(f\"NOMBRE='{shell_val(p.get('nombre',''))}\"\")
+print(f\"GENERO='{shell_val(p.get('genero',''))}\"\")
+print(f\"EDAD={p.get('edad',0)}\"\")
+print(f\"GRUPO_EDAD='{shell_val(p.get('grupo_edad',''))}\"\")
+print(f\"ETNIA_PELO='{shell_val(p.get('etnia_pelo',''))}\"\")
+print(f\"ORIGEN='{shell_val(p.get('origen',''))}\"\")
+print(f\"ALTURA={p.get('altura_m',0)}\"\")
+print(f\"COMPLEXION='{shell_val(p.get('complexion',''))}\"\")
+print(f\"OJOS='{shell_val(p.get('ojos',''))}\"\")
+print(f\"ESTILO_PELO='{shell_val(p.get('estilo_pelo',''))}\"\")
+print(f\"BARBA='{shell_val(p.get('barba',''))}\"\")
+print(f\"RASGOS='{shell_val(p.get('rasgos_distintivos',''))}\"\")
+print(f\"EXPRESION='{shell_val(p.get('expresion_default',''))}\"\")
+print(f\"ROPA='{shell_val(p.get('ropa',''))}\"\")
+print(f\"ACCESORIOS='{shell_val(p.get('accesorios',''))}\"\")
+print(f\"VISTAS_SUGERIDAS='{shell_val(p.get('vistas_sugeridas',''))}\"\")
+print(f\"FOTO_REFERENCIA='{shell_val(p.get('foto_referencia',''))}\"\")
+print(f\"NOTAS='{shell_val(p.get('notas',''))}\"\")
+
+refs = p.get('fotos_referencias') or ''
+ref_parts = refs.split('|') if refs else []
+REF_FRONTAL = ref_parts[0] if len(ref_parts) > 0 else ''
+REF_PERFIL = ref_parts[1] if len(ref_parts) > 1 else ''
+REF_CUERPO = ref_parts[2] if len(ref_parts) > 2 else ''
+print(f\"REF_FRONTAL='{shell_val(REF_FRONTAL)}\"\")
+print(f\"REF_PERFIL='{shell_val(REF_PERFIL)}\"\")
+print(f\"REF_CUERPO='{shell_val(REF_CUERPO)}\"\")
+print(f\"FOTOS_REFERENCIAS='{shell_val(refs)}\"\")
+\")"
+
 # -----------------------------------------------------------------------------
-# Buscar el personaje en el CSV (usando awk para manejar el ID en primera columna)
+# Mostrar información del personaje
 # -----------------------------------------------------------------------------
-echo "Buscando personaje $CHARACTER_ID en $CSV_FILE..."
-
-CHARACTER_LINE=$(grep -i "^${CHARACTER_ID}," "$CSV_FILE" || true)
-
-if [ -z "$CHARACTER_LINE" ]; then
-    echo "ERROR: Personaje '$CHARACTER_ID' no encontrado en $CSV_FILE"
-    exit 1
-fi
-
-echo "Personaje encontrado."
-
-# -----------------------------------------------------------------------------
-# Extraer campos del CSV (20 columnas, separados por coma)
-# Columnas: id,nombre,genero,edad,grupo_edad,etnia_pelo,origen,altura_m,complexion,
-#           ojos,estilo_pelo,barba,rasgos_distintivos,expresion_default,ropa,
-#           accesorios,vistas_sugeridas,foto_referencia,notas,fotos_referencias
-# -----------------------------------------------------------------------------
-ID=$(echo "$CHARACTER_LINE" | awk -F',' '{print $1}')
-NOMBRE=$(echo "$CHARACTER_LINE" | awk -F',' '{print $2}')
-GENERO=$(echo "$CHARACTER_LINE" | awk -F',' '{print $3}')
-EDAD=$(echo "$CHARACTER_LINE" | awk -F',' '{print $4}')
-GRUPO_EDAD=$(echo "$CHARACTER_LINE" | awk -F',' '{print $5}')
-ETNIA_PELO=$(echo "$CHARACTER_LINE" | awk -F',' '{print $6}')
-ORIGEN=$(echo "$CHARACTER_LINE" | awk -F',' '{print $7}')
-ALTURA=$(echo "$CHARACTER_LINE" | awk -F',' '{print $8}')
-COMPLEXION=$(echo "$CHARACTER_LINE" | awk -F',' '{print $9}')
-OJOS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $10}')
-ESTILO_PELO=$(echo "$CHARACTER_LINE" | awk -F',' '{print $11}')
-BARBA=$(echo "$CHARACTER_LINE" | awk -F',' '{print $12}')
-RASGOS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $13}')
-EXPRESION=$(echo "$CHARACTER_LINE" | awk -F',' '{print $14}')
-ROPA=$(echo "$CHARACTER_LINE" | awk -F',' '{print $15}')
-ACCESORIOS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $16}')
-VISTAS_SUGERIDAS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $17}')
-FOTO_REFERENCIA=$(echo "$CHARACTER_LINE" | awk -F',' '{print $18}')
-NOTAS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $19}')
-FOTOS_REFERENCIAS=$(echo "$CHARACTER_LINE" | awk -F',' '{print $20}')
-
-# Procesar fotos de referencia (separadas por |)
-REF_FRONTAL=""
-REF_PERFIL=""
-REF_CUERPO=""
-if [ -n "$FOTOS_REFERENCIAS" ]; then
-    IFS='|' read -ra REF_ARRAY <<< "$FOTOS_REFERENCIAS"
-    for i in "${!REF_ARRAY[@]}"; do
-        ref_path="${REF_ARRAY[$i]}"
-        case $i in
-            0) REF_FRONTAL="$ref_path" ;;
-            1) REF_PERFIL="$ref_path" ;;
-            2) REF_CUERPO="$ref_path" ;;
-        esac
-    done
-fi
-
 echo "============================================================"
 echo "  PERSONAJE: $NOMBRE ($ID)"
 echo "============================================================"
@@ -289,15 +281,12 @@ print('  Guardado: $output_file')
 # -----------------------------------------------------------------------------
 IFS=',' read -ra VIEW_ARRAY <<< "$VIEWS"
 
-# Primera imagen generada se usará como referencia para las vistas posteriores
-# si no hay referencia específica para esa vista
 FIRST_OUTPUT=""
 
 for view in "${VIEW_ARRAY[@]}"; do
     case "$view" in
         frontal)
             OUTPUT_FILE="$CHAR_OUTPUT_DIR/${ID}_frontal.png"
-            # Usar referencia de frente si existe, si no la primera referencia disponible
             REF_TO_USE="${REF_FRONTAL:-none}"
             if [ "$REF_TO_USE" = "none" ] && [ -n "$REF_PERFIL" ]; then
                 REF_TO_USE="$REF_PERFIL"

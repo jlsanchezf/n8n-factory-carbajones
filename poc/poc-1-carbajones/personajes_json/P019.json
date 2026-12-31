@@ -1,0 +1,43 @@
+{
+  "id": "P019",
+  "nombre": "Omar",
+  "genero": "masculino",
+  "edad": 19,
+  "grupo_edad": "hasta_18",
+  "etnia_pelo": "moreno",
+  "origen": "árabe",
+  "altura_m": 1.78,
+  "complexion": "delgado",
+  "ojos": "marrón",
+  "estilo_pelo": "corto y liso",
+  "barba": null,
+  "rasgos_distintivos": "sonrisa alegre",
+  "expresion_default": "amigo",
+  "ropa": "chaqueta vaquera",
+  "accesorios": "zapatillas blancas",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "sí",
+  "notas": "Joven, foto real",
+  "fotos_referencias": "images/input/referencias/P019_frente.jpg|images/input/referencias/P019_perfil.jpg|images/input/referencias/P019_cuerpo.jpg",
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

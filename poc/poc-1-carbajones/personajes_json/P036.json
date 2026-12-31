@@ -1,0 +1,43 @@
+{
+  "id": "P036",
+  "nombre": "Ana",
+  "genero": "mujer",
+  "edad": 29,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "rubio",
+  "origen": "europeo",
+  "altura_m": 1.65,
+  "complexion": "delgado",
+  "ojos": "azul",
+  "estilo_pelo": "largo y ondulado",
+  "barba": null,
+  "rasgos_distintivos": "lunar en labio",
+  "expresion_default": "sonriente",
+  "ropa": "blusa de flores",
+  "accesorios": "falda midi",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Joven adulto",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

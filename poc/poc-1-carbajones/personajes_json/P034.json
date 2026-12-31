@@ -1,0 +1,43 @@
+{
+  "id": "P034",
+  "nombre": "Carla",
+  "genero": "mujer",
+  "edad": 38,
+  "grupo_edad": "adulto",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.64,
+  "complexion": "atletico",
+  "ojos": "marrón",
+  "estilo_pelo": "medio moño",
+  "barba": null,
+  "rasgos_distintivos": "gafas de sol",
+  "expresion_default": "profesional",
+  "ropa": "vestido negro",
+  "accesorios": "tacones",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Adulto",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

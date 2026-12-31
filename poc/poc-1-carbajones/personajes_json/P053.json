@@ -1,0 +1,43 @@
+{
+  "id": "P053",
+  "nombre": "Ramón",
+  "genero": "masculino",
+  "edad": 66,
+  "grupo_edad": "senior",
+  "etnia_pelo": "pelirrojo",
+  "origen": "europeo",
+  "altura_m": 1.7,
+  "complexion": "robusto",
+  "ojos": "avellana",
+  "estilo_pelo": "corto y rojo",
+  "barba": null,
+  "rasgos_distintivos": "bigote blanco",
+  "expresion_default": "sabio",
+  "ropa": "chaqueta de tweed",
+  "accesorios": "sombrero",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Pelirrojo",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

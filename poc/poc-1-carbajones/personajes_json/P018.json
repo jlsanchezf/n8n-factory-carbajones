@@ -1,0 +1,43 @@
+{
+  "id": "P018",
+  "nombre": "Marta",
+  "genero": "mujer",
+  "edad": 59,
+  "grupo_edad": "senior",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.61,
+  "complexion": "delgado",
+  "ojos": "verde",
+  "estilo_pelo": "corto bob",
+  "barba": null,
+  "rasgos_distintivos": "peinada hacia un lado",
+  "expresion_default": "tranquila",
+  "ropa": "blusa floral",
+  "accesorios": "foulard de seda",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Senior",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

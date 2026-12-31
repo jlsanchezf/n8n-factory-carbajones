@@ -1,0 +1,43 @@
+{
+  "id": "P035",
+  "nombre": "Jorge",
+  "genero": "masculino",
+  "edad": 65,
+  "grupo_edad": "senior",
+  "etnia_pelo": "castaño",
+  "origen": "europeo",
+  "altura_m": 1.72,
+  "complexion": "robusto",
+  "ojos": "marrón",
+  "estilo_pelo": "calvo y barba blanca",
+  "barba": null,
+  "rasgos_distintivos": "cejas pobladas",
+  "expresion_default": "sabio",
+  "ropa": "suéter de lana",
+  "accesorios": "bastón",
+  "vistas_sugeridas": "frontal,perfil,cuerpo_entero",
+  "foto_referencia": "no",
+  "notas": "Senior",
+  "fotos_referencias": null,
+  "metadata": {
+    "fuente": "personajes_plantilla_unicos.csv",
+    "version": "1.0",
+    "campos_requeridos_para_generacion": [
+      "id",
+      "nombre",
+      "genero",
+      "edad",
+      "grupo_edad",
+      "etnia_pelo",
+      "origen",
+      "altura_m",
+      "complexion",
+      "ojos",
+      "estilo_pelo",
+      "rasgos_distintivos",
+      "expresion_default",
+      "ropa",
+      "accesorios"
+    ]
+  }
+}

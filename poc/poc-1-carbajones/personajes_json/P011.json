@@ -19,6 +19,7 @@
   "foto_referencia": "no",
   "notas": "Adulto senior",
   "fotos_referencias": null,
+  "mirada_hacia": "izquierda",
   "metadata": {
     "fuente": "personajes_plantilla_unicos.csv",
     "version": "1.0",

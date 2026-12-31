@@ -168,6 +168,7 @@ echo "  Ref frontal:   ${REF_FRONTAL:-ninguna}"
 echo "  Ref perfil:    ${REF_PERFIL:-ninguna}"
 echo "  Ref cuerpo:    ${REF_CUERPO:-ninguna}"
 echo "  Notas:         $NOTAS"
+echo "  Mirada hacia:  $MIRADA_HACIA"
 echo "============================================================"
 echo ""
 
@@ -203,7 +204,7 @@ prompt = '''2D comic cartoon illustration, Pachetoons-inspired style. Bold black
 
 View: $view
 Subject: $GENERO, $EDAD years old, $ALTURA m tall, $COMPLEXION build, $ETNIA_PELO skin
-Face & Hair: $ESTILO_PELO, ${BARBA:-no facial hair}, $OJOS eyes, $RASGOS, $EXPRESION
+Face & Hair: $ESTILO_PELO, ${BARBA:-no facial hair}, $OJOS eyes, $RASGOS, $EXPRESION, looking $MIRADA_HACIA
 Outfit: $ROPA, ${ACCESORIOS:-no accessories}'''
 
 negative = '''No background, no Indiana Jones fedora, no explorer jacket, no text, no watermarks, no realistic photo rendering, no 3D CGI.'''
@@ -308,7 +309,14 @@ for view in "${VIEW_ARRAY[@]}"; do
             if [ "$REF_TO_USE" = "none" ] && [ -n "$REF_FRONTAL" ]; then
                 REF_TO_USE="$REF_FRONTAL"
             fi
-            generate_image "strict left-side profile bust" "$REF_TO_USE" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
+            if [ "$MIRADA_HACIA" = "izquierda" ]; then
+                PROFILE_VIEW="strict left-side profile bust"
+            elif [ "$MIRADA_HACIA" = "derecha" ]; then
+                PROFILE_VIEW="strict right-side profile bust"
+            else
+                PROFILE_VIEW="strict left-side profile bust"
+            fi
+            generate_image "$PROFILE_VIEW" "$REF_TO_USE" "$OUTPUT_FILE" "$IP_ADAPTER_SCALE"
             ;;
         cuerpo_entero)
             OUTPUT_FILE="$CHAR_OUTPUT_DIR/${ID}_cuerpo_entero.png"

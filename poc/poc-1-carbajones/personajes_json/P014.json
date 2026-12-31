@@ -19,6 +19,7 @@
   "foto_referencia": "sí",
   "notas": "Asiático, foto real",
   "fotos_referencias": "images/input/referencias/P014_frente.jpg|images/input/referencias/P014_perfil.jpg|images/input/referencias/P014_cuerpo.jpg",
+  "mirada_hacia": "izquierda",
   "metadata": {
     "fuente": "personajes_plantilla_unicos.csv",
     "version": "1.0",

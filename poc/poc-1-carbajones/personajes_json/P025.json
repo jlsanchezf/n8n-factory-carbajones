@@ -18,7 +18,8 @@
   "vistas_sugeridas": "no",
   "foto_referencia": "Pelirrojo",
   "notas": null,
-  "fotos_referencias": null,
+  "fotos_referencias": "izquierda",
+  "mirada_hacia": null,
   "metadata": {
     "fuente": "personajes_plantilla_unicos.csv",
     "version": "1.0",

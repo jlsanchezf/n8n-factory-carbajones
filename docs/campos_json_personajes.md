@@ -71,6 +71,7 @@ Cada archivo JSON contiene toda la información necesaria para generar un person
 | `accesorios` | string | NO | Accesorios | `"gorra negra hacia atrás"`, `"reloj de plata"`, `null` |
 | `vistas_sugeridas` | string | **SÍ** | Vistas a generar separadas por coma | `"frontal,perfil,cuerpo_entero"` |
 | `foto_referencia` | string | **SÍ** | `"sí"` si hay foto real, `"no"` si es inventado | `"sí"`, `"no"` |
+| `mirada_hacia` | string | **SÍ** | Dirección de mirada del personaje. `izquierda` = mira hacia la izquierda, `derecha` = mira hacia la derecha, `frente` = mira al frente. Útil para entrevistas: el periodista mira a derecha, los entrevistados a izquierda | `"izquierda"`, `"derecha"`, `"frente"` |
 | `notas` | string | NO | Notas adicionales | `"Personaje principal"`, `"Origen árabe, foto real"` |
 | `fotos_referencias` | string | NO | Rutas de imágenes de referencia separadas por `\|` | `"images/input/referencias/P006_frente.jpg\|images/input/referencias/P006_perfil.jpg"` |
 | `metadata` | objeto | NO | Metadatos del archivo (no se usa en generación) | Ver sección 3 |

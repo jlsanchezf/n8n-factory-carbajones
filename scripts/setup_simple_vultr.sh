@@ -9,28 +9,29 @@
 #   1. Instala dependencias básicas del sistema
 #   2. Clona ComfyUI oficial (si no existe o está incompleto)
 #   3. Crea entorno virtual Python e instala PyTorch CUDA + requirements
-#   4. Descarga modelo FLUX.1 [dev] desde Hugging Face
-#   5. Crea directorios de trabajo y archivo .env
+#   4. Instala huggingface_hub y verifica autenticación HF
+#   5. Descarga modelo FLUX.1 [dev] desde Hugging Face
+#   6. Crea directorios de trabajo y archivo .env
 #
 # Requisitos previos:
 #   - Ubuntu 22.04/24.04 LTS con NVIDIA A16 (32 GB VRAM) y CUDA
 #   - Acceso sudo
-#   - Hugging Face CLI autenticado (huggingface-cli login)
+#   - Token de Hugging Face con acceso a FLUX.1-dev
 ###############################################################################
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-echo "[1/6] Verificando requisitos mínimos..."
+echo "[1/7] Verificando requisitos mínimos..."
 command -v nvidia-smi >/dev/null || { echo "ERROR: nvidia-smi no encontrado"; exit 1; }
 command -v python3 >/dev/null || { echo "ERROR: python3 no encontrado"; exit 1; }
 
-echo "[2/6] Instalando dependencias del sistema..."
+echo "[2/7] Instalando dependencias del sistema..."
 sudo apt-get update -y
 sudo apt-get install -y python3 python3-pip python3-venv git curl
 
-echo "[3/6] Verificando/descargando ComfyUI oficial..."
+echo "[3/7] Verificando/descargando ComfyUI oficial..."
 COMFYUI_DIR="$PROJECT_DIR/comfyui"
 if [ ! -f "$COMFYUI_DIR/main.py" ]; then
     echo "  ComfyUI no encontrado o incompleto. Clonando..."
@@ -40,7 +41,7 @@ else
     echo "  ComfyUI ya existe, saltando descarga."
 fi
 
-echo "[4/6] Creando entorno virtual e instalando dependencias Python..."
+echo "[4/7] Creando entorno virtual e instalando dependencias Python..."
 cd "$COMFYUI_DIR"
 if [ ! -d "venv" ]; then
     python3 -m venv venv
@@ -51,13 +52,28 @@ pip install --upgrade pip
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 
-echo "[5/6] Descargando modelo FLUX.1 [dev]..."
+echo "[5/7] Instalando huggingface_hub y verificando autenticación..."
+pip install huggingface_hub 2>/dev/null || true
+
+# Verificar si existe token de HF
+if [ ! -f "$HOME/.huggingface/token" ]; then
+    echo ""
+    echo "================================================================"
+    echo "  NECESITAS AUTENTICARTE EN HUGGING FACE (una sola vez)"
+    echo "================================================================"
+    echo ""
+    echo "Ejecuta este comando y escribe tu token:"
+    echo "  huggingface-cli login"
+    echo ""
+    echo "Luego vuelve a ejecutar este script: bash scripts/setup_simple_vultr.sh"
+    echo ""
+    exit 1
+fi
+
+echo "[6/7] Descargando modelo FLUX.1 [dev]..."
 MODEL_DIR="$PROJECT_DIR/models/flux1-dev"
 mkdir -p "$MODEL_DIR"
 if [ ! -f "$MODEL_DIR/flux1-dev.safetensors" ]; then
-    echo "  Instalando huggingface_hub..."
-    pip install huggingface_hub 2>/dev/null || true
-    echo "  Descargando flux1-dev.safetensors (~24 GB)..."
     python3 -c "
 from huggingface_hub import snapshot_download
 snapshot_download(
@@ -71,7 +87,7 @@ else
     echo "  Modelo FLUX.1 dev ya existe, saltando descarga."
 fi
 
-echo "[6/6] Creando directorios de trabajo y .env..."
+echo "[7/7] Creando directorios de trabajo y .env..."
 mkdir -p "$PROJECT_DIR/images/output"
 
 cat > "$PROJECT_DIR/.env" << ENVEOF
@@ -90,7 +106,7 @@ echo "Inicia ComfyUI:"
 echo "  cd comfyui && source venv/bin/activate && python3 main.py --listen 127.0.0.1 --port 8188"
 echo ""
 echo "Luego abre http://localhost:8188 (vía túnel SSH)"
-ENVEOF
+SCRIPT
 
 chmod +x /home/ubuntu/proyectos/carbajones/scripts/setup_simple_vultr.sh
 echo "Script actualizado: scripts/setup_simple_vultr.sh"

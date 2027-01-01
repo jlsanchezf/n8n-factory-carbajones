@@ -34,16 +34,11 @@ JSON_DIR = PROJECT_DIR / "poc" / "poc-1-carbajones" / "personajes_json"
 OUTPUT_DIR = PROJECT_DIR / "images" / "output"
 
 # Prompt maestro STYLE_LOCK (estilo cómic europeo / bande dessinée / Pachetoons)
+# NOTA: CLIP (codificador de texto de SDXL) acepta máximo 77 tokens. Este prompt
+# debe mantenerse corto para no ser truncado y perder el estilo.
 STYLE_LOCK = (
-    "Authentic 2D European comic book illustration, Franco-Belgian bande dessinée "
-    "and Pachetoons-inspired editorial comic style. Natural human proportions with "
-    "slightly stylized realistic comic anatomy, NOT chibi, NOT exaggerated big-head "
-    "cartoon. Bold, confident black ink linework with delicate hand-drawn hatching, "
-    "varied line weight, and subtle ink shading. Flat, rich vibrant colors with crisp, "
-    "hard-edged cel shading, fine cross-hatching for texture, and subtle paper-like "
-    "ink grain. Friendly, natural expressive facial features, realistic eye-to-head "
-    "proportions, realistic human anatomy. Completely isolated on a 100% transparent "
-    "background, no drop shadows, no scenery, no text, no borders."
+    "European comic book style, bold ink linework, flat cel shading, "
+    "transparent background, no scenery, no text, no borders"
 )
 
 NEGATIVE_CONSTRAINTS = (

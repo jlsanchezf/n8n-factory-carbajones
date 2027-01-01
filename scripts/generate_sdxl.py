@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 import torch
-from diffusers import DiffusionPipeline, StableDiffusionXLIPAdapterPipeline
+from diffusers import DiffusionPipeline
 from diffusers.utils import load_image
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -92,32 +92,24 @@ def build_prompt(char: dict, view: str) -> str:
 def load_pipeline(model_path: str, device: str, dtype: torch.dtype,
                   use_ip_adapter: bool, ip_adapter_path: str | None = None):
     """Carga el pipeline de SDXL (con o sin IP-Adapter)."""
+    log(f"Cargando modelo SDXL desde {model_path}...")
+    pipe = DiffusionPipeline.from_pretrained(
+        model_path,
+        torch_dtype=dtype,
+        use_safetensors=True,
+        variant="fp16" if dtype == torch.float16 else None,
+    )
+    pipe = pipe.to(device)
+
     if use_ip_adapter:
-        log(f"Cargando SDXL + IP-Adapter desde {model_path}...")
-        pipe = StableDiffusionXLIPAdapterPipeline.from_pretrained(
-            model_path,
-            torch_dtype=dtype,
-            use_safetensors=True,
-            variant="fp16" if dtype == torch.float16 else None,
-        )
-        pipe = pipe.to(device)
         if ip_adapter_path and os.path.exists(ip_adapter_path):
             log(f"Cargando IP-Adapter desde {ip_adapter_path}...")
             pipe.load_ip_adapter(ip_adapter_path)
             log("IP-Adapter cargado.")
         else:
             log(f"ADVERTENCIA: IP-Adapter no encontrado en {ip_adapter_path}. Generando sin referencia.")
-        log("Modelo SDXL + IP-Adapter cargado.")
-    else:
-        log(f"Cargando modelo SDXL desde {model_path}...")
-        pipe = DiffusionPipeline.from_pretrained(
-            model_path,
-            torch_dtype=dtype,
-            use_safetensors=True,
-            variant="fp16" if dtype == torch.float16 else None,
-        )
-        pipe = pipe.to(device)
-        log("Modelo SDXL cargado.")
+
+    log("Modelo SDXL cargado.")
     return pipe
 
 

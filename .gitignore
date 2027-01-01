@@ -31,3 +31,7 @@ logs/
 # Temporales
 *.tmp
 *.bak
+
+# ComfyUI y salidas generadas
+ComfyUI-app/
+output_pachetoons/

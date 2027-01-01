@@ -100,8 +100,12 @@ source venv/bin/activate
 
 pip install --upgrade pip
 
+# PyTorch con soporte CUDA (desde el índice oficial de PyTorch)
 pip install --no-cache-dir \
-    torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124 \
+    torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+# Resto de dependencias Python (desde PyPI normal)
+pip install --no-cache-dir \
     diffusers \
     transformers \
     accelerate \

@@ -7,8 +7,8 @@
 #
 # Qué hace:
 #   1. Instala dependencias básicas del sistema
-#   2. Crea entorno virtual Python con ComfyUI y PyTorch CUDA
-#   3. Descarga ComfyUI desde GitHub oficial
+#   2. Clona ComfyUI oficial (si no existe o está incompleto)
+#   3. Crea entorno virtual Python e instala PyTorch CUDA + requirements
 #   4. Descarga modelo FLUX.1 [dev] desde Hugging Face
 #   5. Crea directorios de trabajo y archivo .env
 #
@@ -22,27 +22,36 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-echo "[1/4] Verificando requisitos mínimos..."
+echo "[1/6] Verificando requisitos mínimos..."
 command -v nvidia-smi >/dev/null || { echo "ERROR: nvidia-smi no encontrado"; exit 1; }
 command -v python3 >/dev/null || { echo "ERROR: python3 no encontrado"; exit 1; }
 
-echo "[2/4] Instalando dependencias del sistema..."
+echo "[2/6] Instalando dependencias del sistema..."
 sudo apt-get update -y
 sudo apt-get install -y python3 python3-pip python3-venv git curl
 
-echo "[3/4] Descargando ComfyUI e instalando dependencias Python..."
+echo "[3/6] Verificando/descargando ComfyUI oficial..."
 COMFYUI_DIR="$PROJECT_DIR/comfyui"
-if [ ! -d "$COMFYUI_DIR" ]; then
+if [ ! -f "$COMFYUI_DIR/main.py" ]; then
+    echo "  ComfyUI no encontrado o incompleto. Clonando..."
+    rm -rf "$COMFYUI_DIR"
     git clone https://github.com/comfyanonymous/ComfyUI.git "$COMFYUI_DIR"
+else
+    echo "  ComfyUI ya existe, saltando descarga."
 fi
+
+echo "[4/6] Creando entorno virtual e instalando dependencias Python..."
 cd "$COMFYUI_DIR"
-python3 -m venv venv
+if [ ! -d "venv" ]; then
+    python3 -m venv venv
+fi
 # shellcheck disable=SC1091
 source venv/bin/activate
 pip install --upgrade pip
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 
-echo "[4/4] Descargando modelo FLUX.1 [dev]..."
+echo "[5/6] Descargando modelo FLUX.1 [dev]..."
 MODEL_DIR="$PROJECT_DIR/models/flux1-dev"
 mkdir -p "$MODEL_DIR"
 if [ ! -f "$MODEL_DIR/flux1-dev.safetensors" ]; then
@@ -50,8 +59,11 @@ if [ ! -f "$MODEL_DIR/flux1-dev.safetensors" ]; then
     huggingface-cli download black-forest-labs/FLUX.1-dev \
         --local-dir "$MODEL_DIR" \
         --local-dir-use-symlinks False
+else
+    echo "  Modelo FLUX.1 dev ya existe, saltando descarga."
 fi
 
+echo "[6/6] Creando directorios de trabajo y .env..."
 mkdir -p "$PROJECT_DIR/images/output"
 
 cat > "$PROJECT_DIR/.env" << ENVEOF
@@ -62,5 +74,15 @@ COMFYUI_URL=http://127.0.0.1:8188
 ENVEOF
 
 echo ""
-echo "Listo. Inicia ComfyUI:"
+echo "================================================================"
+echo "  CONFIGURACIÓN COMPLETADA — VULTR A16 + FLUX.1 dev"
+echo "================================================================"
+echo ""
+echo "Inicia ComfyUI:"
 echo "  cd comfyui && source venv/bin/activate && python3 main.py --listen 127.0.0.1 --port 8188"
+echo ""
+echo "Luego abre http://localhost:8188 (vía túnel SSH)"
+EOF
+
+chmod +x /home/ubuntu/proyectos/carbajones/scripts/setup_simple_vultr.sh
+echo "Script actualizado: scripts/setup_simple_vultr.sh"

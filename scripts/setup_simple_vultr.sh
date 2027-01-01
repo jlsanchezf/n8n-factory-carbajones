@@ -54,12 +54,12 @@ fi
 
 mkdir -p "$PROJECT_DIR/images/output"
 
-cat > "$PROJECT_DIR/.env" << EOF
+cat > "$PROJECT_DIR/.env" << ENVEOF
 COMFYUI_PATH=$COMFYUI_DIR
 MODEL_PATH=$MODEL_DIR
 OUTPUT_DIR=$PROJECT_DIR/images/output
 COMFYUI_URL=http://127.0.0.1:8188
-EOF
+ENVEOF
 
 echo ""
 echo "Listo. Inicia ComfyUI:"

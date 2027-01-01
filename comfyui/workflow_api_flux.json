@@ -1,6 +1,6 @@
 {
-  "last_node_id": 12,
-  "last_link_id": 12,
+  "last_node_id": 9,
+  "last_link_id": 8,
   "nodes": [
     {
       "id": 1,
@@ -259,96 +259,6 @@
       "color": "#3a3a3a",
       "serialize_as_objects": true,
       "version": "0.1.0"
-    },
-    {
-      "id": 10,
-      "type": "LoadImage",
-      "pos": [420, 440],
-      "size": [320, 100],
-      "flags": {},
-      "order": 9,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        [
-          "IMAGE",
-          0,
-          10
-        ],
-        [
-          "MASK",
-          1,
-          10
-        ]
-      ],
-      "properties": {
-        "image": ""
-      },
-      "color": "#3a3a3a",
-      "serialize_as_objects": true,
-      "version": "0.1.0"
-    },
-    {
-      "id": 11,
-      "type": "IPAdapterModelLoader",
-      "pos": [420, 560],
-      "size": [320, 100],
-      "flags": {},
-      "order": 10,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        [
-          "IPADAPTER",
-          0,
-          11
-        ]
-      ],
-      "properties": {
-        "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors"
-      },
-      "color": "#3a3a3a",
-      "serialize_as_objects": true,
-      "version": "0.1.0"
-    },
-    {
-      "id": 12,
-      "type": "IPAdapterApply",
-      "pos": [760, 300],
-      "size": [320, 100],
-      "flags": {},
-      "order": 11,
-      "mode": 0,
-      "inputs": [
-        [
-          "MODEL",
-          1,
-          0
-        ],
-        [
-          "IPADAPTER",
-          11,
-          0
-        ],
-        [
-          "IMAGE",
-          10,
-          0
-        ]
-      ],
-      "outputs": [
-        [
-          "MODEL",
-          0,
-          12
-        ]
-      ],
-      "properties": {
-        "weight": 0.8
-      },
-      "color": "#3a3a3a",
-      "serialize_as_objects": true,
-      "version": "0.1.0"
     }
   ],
   "links": [
@@ -360,10 +270,7 @@
     [5, 5, 0, 6, 2, "CONDITIONING"],
     [6, 9, 0, 6, 3, "LATENT"],
     [7, 6, 0, 7, 0, "LATENT"],
-    [8, 7, 0, 8, 0, "IMAGE"],
-    [9, 10, 0, 12, 2, "IMAGE"],
-    [10, 11, 0, 12, 1, "IPADAPTER"],
-    [11, 12, 0, 6, 0, "MODEL"]
+    [8, 7, 0, 8, 0, "IMAGE"]
   ],
   "groups": [],
   "config": {},

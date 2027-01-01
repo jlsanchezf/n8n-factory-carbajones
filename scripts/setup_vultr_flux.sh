@@ -1,24 +1,15 @@
 #!/usr/bin/env bash
 ###############################################################################
-# setup_vultr_flux.sh — Configuración de entorno en Vultr L40S para FLUX.1 [dev]
+# setup_vultr_flux.sh — Configuración de entorno en Vultr para FLUX.1 [dev]
 #
 # Uso:
 #   bash scripts/setup_vultr_flux.sh
 #
-# Qué hace:
-#   1. Actualiza el sistema e instala dependencias básicas (CUDA drivers, Python, etc.)
-#   2. Crea entorno virtual Python con ComfyUI y dependencias
-#   3. Descarga ComfyUI desde GitHub
-#   4. Descarga modelo FLUX.1 [dev] desde Hugging Face
-#   5. Instala nodos personalizados: ComfyUI-FLUX, ComfyUI-IPAdapter-plus, ComfyUI-Custom-Scripts
-#   6. Crea directorios de trabajo (output, input/referencias, models, lora, logs)
-#   7. Crea archivo .env a partir de .env.example si no existe
-#
 # Requisitos previos:
-#   - Ubuntu 22.04/24.04 LTS con NVIDIA L40S (48 GB VRAM) y CUDA
+#   - Ubuntu 22.04/24.04 LTS con NVIDIA (L40S/A16) y CUDA
 #   - Acceso sudo
-#   - Git configurado con SSH key para GitHub
-#   - Hugging Face CLI autenticado (huggingface-cli login)
+#   - Variable de entorno HF_TOKEN con tu token de Hugging Face
+#     (o ejecutar: export HF_TOKEN=tu_token_aquí)
 ###############################################################################
 set -euo pipefail
 
@@ -26,7 +17,7 @@ PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
 echo "============================================================"
-echo "  CONFIGURACIÓN DE ENTORNO VULTR L40S — CARBAJONES (FLUX.1 dev)"
+echo "  CONFIGURACIÓN DE ENTORNO VULTR — CARBAJONES (FLUX.1 dev)"
 echo "============================================================"
 echo ""
 
@@ -48,6 +39,24 @@ if ! command -v python3 &>/dev/null; then
 fi
 
 python3 --version
+
+# Verificar token de Hugging Face (necesario para descargar modelos privados/gated)
+if [ -z "${HF_TOKEN:-}" ]; then
+    if [ -f "$HOME/.huggingface/token" ]; then
+        echo "  Token de Hugging Face encontrado en $HOME/.huggingface/token"
+    else
+        echo "ERROR: No se encontró HF_TOKEN ni $HOME/.huggingface/token"
+        echo ""
+        echo "Configura tu token antes de ejecutar este script:"
+        echo "  export HF_TOKEN=tu_token_de_huggingface"
+        echo "  o"
+        echo "  huggingface-cli login"
+        echo ""
+        exit 1
+    fi
+else
+    echo "  Usando HF_TOKEN desde variable de entorno"
+fi
 
 echo ""
 
@@ -88,7 +97,7 @@ pip install --no-cache-dir \
     torch \
     torchvision \
     torchaudio \
-    huggingface_hub \
+    "huggingface_hub[cli]" \
     requests \
     tqdm \
     pyarrow \
@@ -126,9 +135,10 @@ mkdir -p "$MODEL_DIR"
 
 if [ ! -f "$MODEL_DIR/flux1-dev.safetensors" ]; then
     echo "  Descargando flux1-dev.safetensors (~24 GB)..."
-    huggingface-cli download black-forest-labs/FLUX.1-dev \
+    HF_TOKEN="${HF_TOKEN}" huggingface-cli download black-forest-labs/FLUX.1-dev \
         --local-dir "$MODEL_DIR" \
-        --local-dir-use-symlinks False
+        --local-dir-use-symlinks False \
+        --token "$HF_TOKEN"
 else
     echo "  Modelo FLUX.1 dev ya existe, saltando descarga."
 fi
@@ -143,21 +153,18 @@ echo "[5/7] Instalando nodos personalizados de ComfyUI..."
 CUSTOM_NODES_DIR="$COMFYUI_DIR/custom_nodes"
 mkdir -p "$CUSTOM_NODES_DIR"
 
-# ComfyUI-FLUX (nodos para cargar y ejecutar FLUX)
 if [ ! -d "$CUSTOM_NODES_DIR/ComfyUI-FLUX" ]; then
     git clone https://github.com/ltdrdata/ComfyUI-FLUX.git "$CUSTOM_NODES_DIR/ComfyUI-FLUX"
 else
     echo "  ComfyUI-FLUX ya existe, saltando."
 fi
 
-# ComfyUI-IPAdapter-plus (para consistencia de personajes con referencias)
 if [ ! -d "$CUSTOM_NODES_DIR/ComfyUI-IPAdapter-plus" ]; then
     git clone https://github.com/cubiq/ComfyUI-IPAdapter-plus.git "$CUSTOM_NODES_DIR/ComfyUI-IPAdapter-plus"
 else
     echo "  ComfyUI-IPAdapter-plus ya existe, saltando."
 fi
 
-# ComfyUI-Custom-Scripts (utilidades adicionales)
 if [ ! -d "$CUSTOM_NODES_DIR/ComfyUI-Custom-Scripts" ]; then
     git clone https://github.com/pthos/comfyui_custom_scripts "$CUSTOM_NODES_DIR/ComfyUI-Custom-Scripts"
 else
@@ -185,41 +192,41 @@ mkdir -p "$PROJECT_DIR/logs"
 echo ""
 
 # -----------------------------------------------------------------------------
-# 7. Crear archivo .env si no existe
+# 7. Crear archivo .env si no existe (paths relativos al proyecto)
 # -----------------------------------------------------------------------------
 echo "[7/7] Configurando archivo .env..."
 
 if [ ! -f "$PROJECT_DIR/.env" ]; then
-    if [ -f "$PROJECT_DIR/.env.example" ]; then
-        cp "$PROJECT_DIR/.env.example" "$PROJECT_DIR/.env"
-        echo "  .env creado a partir de .env.example"
-    else
-        cat > "$PROJECT_DIR/.env" << 'ENVEOF'
-MODEL_PATH=/home/ubuntu/proyectos/carbajones/models/flux1-dev
-COMFYUI_PATH=/home/ubuntu/proyectos/carbajones/comfyui
-OUTPUT_DIR=/home/ubuntu/proyectos/carbajones/images/output
-INPUT_DIR=/home/ubuntu/proyectos/carbajones/images/input
-REFERENCIAS_DIR=/home/ubuntu/proyectos/carbajones/images/input/referencias
-LORA_DIR=/home/ubuntu/proyectos/carbajones/models/lora
+    cat > "$PROJECT_DIR/.env" << ENVEOF
+MODEL_PATH=$MODEL_DIR
+COMFYUI_PATH=$COMFYUI_DIR
+OUTPUT_DIR=$PROJECT_DIR/images/output
+INPUT_DIR=$PROJECT_DIR/images/input
+REFERENCIAS_DIR=$PROJECT_DIR/images/input/referencias
+LORA_DIR=$PROJECT_DIR/models/lora
 DEVICE=cuda
 DTYPE=bf16
 COMFYUI_URL=http://127.0.0.1:8188
+HF_TOKEN=$HF_TOKEN
 ENVEOF
-        echo "  .env creado con valores por defecto"
-    fi
+    echo "  .env creado con rutas del proyecto"
 else
     echo "  .env ya existe, sin cambios."
 fi
 
 echo ""
 echo "============================================================"
-echo "  CONFIGURACIÓN COMPLETADA — VULTR L40S + FLUX.1 dev"
+echo "  CONFIGURACIÓN COMPLETADA — VULTR + FLUX.1 dev"
 echo "============================================================"
 echo ""
 echo "Pasos siguientes:"
-echo "  1. Revisar y editar .env si es necesario"
-echo "  2. Colocar imágenes de referencia en images/input/referencias/"
-echo "  3. Iniciar ComfyUI: cd comfyui && python3 main.py --listen 127.0.0.1 --port 8188"
-echo "  4. Cargar workflow_api_flux.json en ComfyUI, conectar nodos, exportar de nuevo"
-echo "  5. Ejecutar: bash scripts/generate_character.sh P001 --views frontal,perfil,cuerpo_entero"
+echo "  1. Iniciar ComfyUI:"
+echo "     cd comfyui && source venv/bin/activate && python3 main.py --listen 127.0.0.1 --port 8188"
 echo ""
+echo "  2. Cargar workflow_api_flux.json en ComfyUI"
+echo ""
+echo "  3. Ejecutar generación:"
+echo "     python3 scripts/batch_flux.py --ids P001 --views frontal,perfil,cuerpo_entero"
+echo ""
+echo "Nota: Para acceder a ComfyUI desde tu máquina local, usa túnel SSH:"
+echo "  ssh -L 8188:127.0.0.1:8188 ubuntu@<IP-de-tu-VPS>"

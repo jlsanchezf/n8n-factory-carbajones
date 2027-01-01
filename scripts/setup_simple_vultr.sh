@@ -55,10 +55,18 @@ echo "[5/6] Descargando modelo FLUX.1 [dev]..."
 MODEL_DIR="$PROJECT_DIR/models/flux1-dev"
 mkdir -p "$MODEL_DIR"
 if [ ! -f "$MODEL_DIR/flux1-dev.safetensors" ]; then
+    echo "  Instalando huggingface_hub..."
     pip install huggingface_hub 2>/dev/null || true
-    huggingface-cli download black-forest-labs/FLUX.1-dev \
-        --local-dir "$MODEL_DIR" \
-        --local-dir-use-symlinks False
+    echo "  Descargando flux1-dev.safetensors (~24 GB)..."
+    python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id='black-forest-labs/FLUX.1-dev',
+    local_dir='$MODEL_DIR',
+    local_dir_use_symlinks=False
+)
+print('Descarga completada')
+"
 else
     echo "  Modelo FLUX.1 dev ya existe, saltando descarga."
 fi
@@ -82,7 +90,7 @@ echo "Inicia ComfyUI:"
 echo "  cd comfyui && source venv/bin/activate && python3 main.py --listen 127.0.0.1 --port 8188"
 echo ""
 echo "Luego abre http://localhost:8188 (vía túnel SSH)"
-EOF
+ENVEOF
 
 chmod +x /home/ubuntu/proyectos/carbajones/scripts/setup_simple_vultr.sh
 echo "Script actualizado: scripts/setup_simple_vultr.sh"

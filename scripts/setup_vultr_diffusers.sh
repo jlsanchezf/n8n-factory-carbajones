@@ -130,10 +130,16 @@ mkdir -p "$MODEL_DIR"
 
 if [ ! -f "$MODEL_DIR/model_index.json" ]; then
     echo "  Descargando stabilityai/stable-diffusion-xl-base-1.0 (~7 GB)..."
-    HF_TOKEN="${HF_TOKEN}" huggingface-cli download stabilityai/stable-diffusion-xl-base-1.0 \
-        --local-dir "$MODEL_DIR" \
-        --local-dir-use-symlinks False \
-        --token "$HF_TOKEN"
+    HF_TOKEN="${HF_TOKEN}" python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id='stabilityai/stable-diffusion-xl-base-1.0',
+    local_dir='$MODEL_DIR',
+    local_dir_use_symlinks=False,
+    token='$HF_TOKEN',
+)
+print('Descarga completada')
+"
 else
     echo "  Modelo SDXL 1.0 ya existe, saltando descarga."
 fi

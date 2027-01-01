@@ -69,6 +69,9 @@ pip install --upgrade pip
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 
+# Actualizar comfy_kitchen (dependencia crítica de ComfyUI para evitar errores de torch.library con PyTorch reciente)
+pip install --upgrade comfy_kitchen 2>/dev/null || echo "  Advertencia: no se pudo actualizar comfy_kitchen."
+
 echo "[5/7] Instalando huggingface_hub (con CLI)..."
 pip install --upgrade "huggingface_hub[cli]"
 

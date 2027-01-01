@@ -107,7 +107,7 @@ def load_pipeline(model_path: str, device: str, dtype: torch.dtype,
             ip_adapter_weight = os.path.basename(ip_adapter_path)
             log(f"Cargando IP-Adapter desde {ip_adapter_dir} (peso: {ip_adapter_weight})...")
             pipe.load_ip_adapter(
-                pretrained_model_name_or_path=ip_adapter_dir,
+                ip_adapter_dir,
                 subfolder="",
                 weight_name=ip_adapter_weight,
             )

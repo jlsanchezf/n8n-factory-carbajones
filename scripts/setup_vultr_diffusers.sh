@@ -154,42 +154,24 @@ echo "[3.5/6] Descargando IP-Adapter para SDXL..."
 IP_ADAPTER_DIR="$PROJECT_DIR/models/ip-adapter"
 mkdir -p "$IP_ADAPTER_DIR"
 
-IP_ADAPTER_FILE="$IP_ADAPTER_DIR/ip-adapter-plus_sdxl_vit-h.safetensors"
-IMAGE_ENCODER_DIR="$IP_ADAPTER_DIR/image_encoder"
+# El peso "vit-h" requiere el codificador de models/image_encoder, no el de sdxl_models/
+IP_ADAPTER_FILE="$IP_ADAPTER_DIR/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors"
+IMAGE_ENCODER_DIR="$IP_ADAPTER_DIR/models/image_encoder"
 
 if [ ! -f "$IP_ADAPTER_FILE" ] || [ ! -f "$IMAGE_ENCODER_DIR/model.safetensors" ]; then
-    echo "  Descargando IP-Adapter + image encoder (~1.5 GB)..."
-    HF_TOKEN="${HF_TOKEN}" python3 -c "
+    echo "  Descargando IP-Adapter + image encoder ViT-H (~3.4 GB)..."
+    python3 -c "
 from huggingface_hub import snapshot_download
 snapshot_download(
     repo_id='h94/IP-Adapter',
     local_dir='$IP_ADAPTER_DIR',
-    local_dir_use_symlinks=False,
-    token='$HF_TOKEN',
     allow_patterns=[
         'sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors',
-        'sdxl_models/image_encoder/*',
+        'models/image_encoder/*',
     ],
 )
 print('Descarga completada')
 "
-
-    # Mover el weight del IP-Adapter al directorio raíz
-    if [ -f "$IP_ADAPTER_DIR/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors" ]; then
-        mv "$IP_ADAPTER_DIR/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors" "$IP_ADAPTER_FILE"
-    fi
-
-    # Mover el image encoder a la subcarpeta image_encoder/
-    if [ -d "$IP_ADAPTER_DIR/sdxl_models/image_encoder" ]; then
-        mkdir -p "$IMAGE_ENCODER_DIR"
-        mv "$IP_ADAPTER_DIR/sdxl_models/image_encoder"/* "$IMAGE_ENCODER_DIR/"
-        rmdir "$IP_ADAPTER_DIR/sdxl_models/image_encoder" 2>/dev/null || true
-    fi
-
-    # Limpiar directorio sdxl_models si quedó vacío
-    rmdir "$IP_ADAPTER_DIR/sdxl_models" 2>/dev/null || true
-
-    echo "  IP-Adapter y image encoder listos."
 else
     echo "  IP-Adapter ya existe, saltando descarga."
 fi

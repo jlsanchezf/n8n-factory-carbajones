@@ -90,7 +90,7 @@ def build_prompt(char: dict, view: str) -> str:
 
 
 def load_pipeline(model_path: str, device: str, dtype: torch.dtype,
-                  use_ip_adapter: bool, ip_adapter_path: str | None = None):
+                  ip_adapter_dir: str | None = None, ip_adapter_scale: float = DEFAULT_IP_ADAPTER_SCALE):
     """Carga el pipeline de SDXL (con o sin IP-Adapter)."""
     log(f"Cargando modelo SDXL desde {model_path}...")
     pipe = DiffusionPipeline.from_pretrained(
@@ -101,19 +101,17 @@ def load_pipeline(model_path: str, device: str, dtype: torch.dtype,
     )
     pipe = pipe.to(device)
 
-    if use_ip_adapter:
-        log("Cargando IP-Adapter desde Hugging Face (h94/IP-Adapter)...")
-        try:
-            pipe.load_ip_adapter(
-                "h94/IP-Adapter",
-                subfolder="sdxl_models",
-                weight_name="ip-adapter-plus_sdxl_vit-h.safetensors",
-            )
-            log("IP-Adapter cargado correctamente desde HF.")
-        except Exception as e:
-            log(f"ADVERTENCIA: No se pudo cargar IP-Adapter desde HF: {e}")
-            log("Generando sin IP-Adapter.")
-            use_ip_adapter = False
+    if ip_adapter_dir:
+        log(f"Cargando IP-Adapter desde {ip_adapter_dir}...")
+        # El peso "vit-h" requiere el codificador de models/image_encoder, no el de sdxl_models/
+        pipe.load_ip_adapter(
+            ip_adapter_dir,
+            subfolder="sdxl_models",
+            weight_name="ip-adapter-plus_sdxl_vit-h.safetensors",
+            image_encoder_folder="models/image_encoder",
+        )
+        pipe.set_ip_adapter_scale(ip_adapter_scale)
+        log("IP-Adapter cargado.")
 
     log("Modelo SDXL cargado.")
     return pipe
@@ -129,9 +127,7 @@ def generate_image(
     width: int,
     height: int,
     seed: int | None = None,
-    use_ip_adapter: bool = False,
     reference_image: Path | None = None,
-    ip_adapter_scale: float = DEFAULT_IP_ADAPTER_SCALE,
 ):
     """Genera una imagen y la guarda."""
     generator = None
@@ -148,10 +144,8 @@ def generate_image(
         generator=generator,
     )
 
-    if use_ip_adapter and reference_image is not None and reference_image.exists():
-        ref_img = load_image(str(reference_image))
-        kwargs["ip_adapter_image"] = ref_img
-        kwargs["ip_adapter_scale"] = ip_adapter_scale
+    if reference_image is not None:
+        kwargs["ip_adapter_image"] = load_image(str(reference_image))
 
     image = pipe(**kwargs).images[0]
 
@@ -202,10 +196,13 @@ def main():
     dtype_str = os.environ.get("DTYPE", "float16")
     dtype = torch.float16 if dtype_str == "float16" else torch.float32
 
-    ip_adapter_path = os.environ.get("IP_ADAPTER_PATH", str(PROJECT_DIR / "models" / "ip-adapter" / "ip-adapter-plus_sdxl_vit-h.safetensors"))
     use_ip_adapter = args.reference is not None
+    if use_ip_adapter and not Path(args.reference).exists():
+        log(f"No se encuentra la imagen de referencia: {args.reference}")
+        sys.exit(1)
+    ip_adapter_dir = str(PROJECT_DIR / "models" / "ip-adapter") if use_ip_adapter else None
 
-    pipe = load_pipeline(model_path, device, dtype, use_ip_adapter, ip_adapter_path if use_ip_adapter else None)
+    pipe = load_pipeline(model_path, device, dtype, ip_adapter_dir, args.ip_adapter_scale)
 
     # Directorio de salida para este personaje
     char_output_dir = OUTPUT_DIR / char_id
@@ -231,9 +228,7 @@ def main():
                 width=args.width,
                 height=args.height,
                 seed=args.seed,
-                use_ip_adapter=use_ip_adapter,
                 reference_image=reference_path,
-                ip_adapter_scale=args.ip_adapter_scale,
             )
             generated_files[view] = str(output_file)
             log(f"  ✓ {view}")

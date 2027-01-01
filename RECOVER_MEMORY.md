@@ -21,14 +21,20 @@ Todos los archivos están en `/home/ubuntu/proyectos/carbajones/`. El proyecto e
 - **Acceso:** SSH con clave `/home/ubuntu/.ssh/id_ed25519_github` (configurada en `~/.ssh/config`)
 
 Archivos en `master` (listos para clonar en Vultr):
-- `scripts/setup_vultr.sh` — Configuración completa del entorno (dependencias, SDXL 1.0, IP-Adapter)
-- `scripts/generate_character.sh` — Generación de imágenes por ID de personaje (lee JSON)
+- `scripts/setup_vultr.sh` — Configuración SDXL 1.0 (versión anterior, mantenida por compatibilidad)
+- `scripts/setup_vultr_flux.sh` — Configuración completa del entorno (FLUX.1 [dev], ComfyUI, IP-Adapter)
+- `scripts/generate_character.sh` — Generación de imágenes por ID de personaje (SDXL, versión anterior)
+- `scripts/batch_flux.py` — Generación en lote con FLUX.1 [dev] + ComfyUI (lee JSON, usa IP-Adapter)
 - `scripts/csv_to_json.py` — Convierte CSV a JSON individuales por personaje
 - `docs/campos_json_personajes.md` — Documentación de campos del JSON
+- `docs/poses/enum_poses.md` — Enum de poses (12 poses válidas para personajes)
+- `docs/decision_flux_vs_sdxl.md` — Decisión técnica: por qué FLUX.1 [dev] sobre SDXL 1.0
+- `comfyui/workflow_api_flux.json` — Workflow de ComfyUI para FLUX.1 [dev]
 - `carbajones/images/.env.example` — Plantilla de variables de entorno
 - `poc/poc-1-carbajones/personajes_json/` — 55 JSON individuales (uno por personaje, nombre = ID)
 - `poc/poc-1-carbajones/personajes_plantilla_unicos.csv` — 55 personajes con rasgos
 - `poc/poc-1-carbajones/mascotas_plantilla.csv` — 10 mascotas
+- `poc/poc-1-carbajones/personajes.json` — CSV consolidado con 55 personajes
 - `.gitignore` — Excluye .env, claves, imágenes generadas, logs
 
 Comando para clonar en Vultr:
@@ -83,20 +89,35 @@ git clone -b master git@github.com:jlsanchezf/n8n-factory-carbajones.git ~/carba
 
 ## 🖼️ Scripts Funcionales
 
-### `scripts/setup_vultr.sh`
-Configura todo el entorno en Vultr L40S:
-- Instala dependencias del sistema y Python
-- Descarga SDXL 1.0 base y IP-Adapter
+### `scripts/setup_vultr_flux.sh`
+Configura todo el entorno en Vultr L40S para FLUX.1 [dev]:
+- Instala dependencias del sistema y Python (torch, diffusers, transformers, etc.)
+- Descarga e instala ComfyUI
+- Descarga modelo FLUX.1 [dev] desde Hugging Face (~24 GB)
+- Instala nodos personalizados: ComfyUI-FLUX, ComfyUI-IPAdapter-plus, ComfyUI-Custom-Scripts
 - Crea directorios y archivo `.env`
 
-### `scripts/generate_character.sh`
-Genera imágenes de un personaje por ID usando el **prompt maestro de estilo cómic europeo/editorial** (Franco-Belga, línea clara, NOT chibi):
+### `scripts/setup_vultr.sh` (versión anterior SDXL)
+Mantenida por compatibilidad. Configura entorno con SDXL 1.0 base.
 
+### `scripts/batch_flux.py`
+Genera imágenes en lote con FLUX.1 [dev] + ComfyUI:
 ```bash
-bash scripts/generate_character.sh P001
-bash scripts/generate_character.sh P006 --views frontal,perfil,cuerpo_entero --steps 25
-bash scripts/generate_character.sh P001 --views character_sheet --steps 25
+python3 scripts/batch_flux.py
+python3 scripts/batch_flux.py --ids P001,P002,P003 --steps 20
+python3 scripts/batch_flux.py --retry-failed
 ```
+Características:
+- Lee `personajes_json/<ID>.json` para cada personaje
+- Construye prompt maestro con estilo cómic europeo/Pachetoons
+- Usa IP-Adapter con `fotos_referencias` para consistencia entre vistas
+- Reintentos con backoff exponencial (hasta 3 intentos)
+- Circuit breaker: detiene si fallan 5 personajes seguidos
+- Progreso en consola y log en `./logs/batch.log`
+- Genera `rehacer.json` con personajes fallidos para reintento posterior
+
+### `scripts/generate_character.sh` (versión anterior SDXL)
+Mantenida por compatibilidad. Generación individual por ID de personaje.
 
 Usa IP-Adapter con las referencias de `fotos_referencias` para mantener consistencia entre vistas.
 
@@ -209,10 +230,10 @@ URL base Wiki.js: `http://localhost:3000/proyectos/carbajones/poc/poc-1-carbajon
 
 ## 🧠 Modelos de IA
 
-### Generación de Imágenes
-- **SDXL 1.0** — Código abierto, calidad buena para cartoon 2D, ~8-10 GB VRAM base
-- **Flux.1 [schnell]** — Alternativa futura, más rápida, ~16-24 GB VRAM
-- **Flux.1 [dev]** — Alternativa futura, mejor calidad, ~24-32 GB VRAM
+### Generación de Imágenes (Modelo Principal: FLUX.1 [dev])
+- **FLUX.1 [dev]** — Código abierto, calidad alta, mejor seguimiento de prompt, proporciones humanas naturales, estilo cómic europeo. ~24-32 GB VRAM. **Modelo recomendado para el POC.**
+- **SDXL 1.0** — Código abierto, calidad buena para cartoon 2D pero con sesgo infantil/chibi en personajes jóvenes. ~8-10 GB VRAM base. Mantenido por compatibilidad.
+- **Flux.2 [klein] 4B** — Alternativa futura, más rápida, licencias Apache 2.0, referencias de estilo nativas. ~9 GB VRAM.
 
 ### Generación de Vídeo
 - **Wan 2.2** — Video real (movimiento, no solo imágenes estáticas)
@@ -226,32 +247,41 @@ Todos los 13 GAPs investigados y completados (GAP-G1 a GAP-G13, GAP-WANGP).
 
 ---
 
-## ⏱️ Estimación de Tiempos y Costes (SDXL 1.0 en Vultr L40S)
+## ⏱️ Estimación de Tiempos y Costes (FLUX.1 [dev] en Vultr L40S)
 
-### Con multiplicador x5 (Character Sheets + variantes)
+### Lote de 55 personajes (3 vistas cada uno = 165 imágenes)
+
+| Concepto | Cantidad | Tiempo por imagen | Tiempo total estimado |
+|----------|----------|-------------------|----------------------|
+| Imágenes con texto puro | ~55 | ~25-40 s | ~25-35 min |
+| Imágenes con IP-Adapter | ~110 | ~30-45 s | ~55-80 min |
+| **TOTAL GPU** | **~165 imágenes** | | **~1.5 - 2 horas** |
+
+### Lote completo de 200 personajes (3 vistas cada uno = 600 imágenes)
 
 | Concepto | Cantidad | Tiempo estimado |
 |----------|----------|-----------------|
-| Imágenes con texto puro | ~180 | ~21-30 min |
-| Imágenes con IP-Adapter | ~745 | ~112-162 min |
-| **TOTAL GPU** | **~925 imágenes** | **~3.5 - 5.5 horas** |
+| **TOTAL GPU** | **~600 imágenes** | **~4 - 7 horas** |
 
-**Coste estimado:** ~$4.00 - $6.00 (con 250 € de bienvenida de Vultr entra sobrado)
+**Coste estimado:** ~$5 - $10 (con 250 € de bienvenida de Vultr entra sobrado)
 
 ---
 
 ## 🎯 Próximos Pasos Inmediatos
 
-1. **Clonar en Vultr:** `git clone -b master git@github.com:jlsanchezf/n8n-factory-carbajones.git ~/carbajones`
-2. **Desplegar Vultr L40S** (Ubuntu 22.04/24.04, 48 GB VRAM)
-3. **Ejecutar setup:** `bash scripts/setup_vultr.sh`
-4. **Convertir CSV a JSON:** `python3 scripts/csv_to_json.py`
-5. **Generar personajes:** `bash scripts/generate_character.sh P001`
-6. **Documentar resultados** en Wiki.js
+1. **Desplegar Vultr L40S** (Ubuntu 22.04/24.04, 48 GB VRAM)
+2. **Clonar en Vultr:** `git clone -b master git@github.com:jlsanchezf/n8n-factory-carbajones.git ~/carbajones`
+3. **Ejecutar setup FLUX:** `bash scripts/setup_vultr_flux.sh`
+4. **Iniciar ComfyUI:** `cd comfyui && python3 main.py --listen 127.0.0.1 --port 8188`
+5. **Cargar workflow:** Abrir `comfyui/workflow_api_flux.json` en ComfyUI, conectar nodos, exportar de nuevo
+6. **Convertir CSV a JSON:** `python3 scripts/csv_to_json.py`
+7. **Prueba piloto (5 personajes):** `python3 scripts/batch_flux.py --ids P001,P002,P003,P004,P005 --steps 20`
+8. **Si todo OK, lote completo:** `python3 scripts/batch_flux.py`
+9. **Documentar resultados** en Wiki.js
 
 ---
 
-**Estado:** Listo para comenzar la fase de implementación con SDXL 1.0 en Vultr L40S.
+**Estado:** Listo para desplegar en Vultr L40S con FLUX.1 [dev].
 
 **Fecha de última actualización:** 31 de diciembre de 2026
 

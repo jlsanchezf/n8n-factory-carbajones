@@ -1,0 +1,371 @@
+{
+  "last_node_id": 12,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [100, 100],
+      "size": [280, 100],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        [
+          "MODEL",
+          0,
+          0
+        ]
+      ],
+      "properties": {
+        "unet_name": "flux1-dev.safetensors"
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [100, 220],
+      "size": [280, 100],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        [
+          "CONDITIONING",
+          0,
+          1
+        ]
+      ],
+      "properties": {
+        "clip_name_l": "clip_l.safetensors",
+        "clip_name_t5xxl": "t5xxl_fp16.safetensors",
+        "type": "flux"
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [100, 340],
+      "size": [280, 100],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        [
+          "VAE",
+          0,
+          2
+        ]
+      ],
+      "properties": {
+        "vae_name": "ae.safetensors"
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [420, 100],
+      "size": [320, 160],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        [
+          "CLIP",
+          2,
+          0
+        ]
+      ],
+      "outputs": [
+        [
+          "CONDITIONING",
+          0,
+          4
+        ]
+      ],
+      "properties": {
+        "text": ""
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [420, 280],
+      "size": [320, 160],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        [
+          "CLIP",
+          2,
+          1
+        ]
+      ],
+      "outputs": [
+        [
+          "CONDITIONING",
+          1,
+          5
+        ]
+      ],
+      "properties": {
+        "text": ""
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [760, 180],
+      "size": [320, 320],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        [
+          "MODEL",
+          1,
+          0
+        ],
+        [
+          "CONDITIONING",
+          4,
+          0
+        ],
+        [
+          "CONDITIONING",
+          5,
+          0
+        ],
+        [
+          "LATENT",
+          9,
+          0
+        ]
+      ],
+      "outputs": [
+        [
+          "LATENT",
+          0,
+          6
+        ]
+      ],
+      "properties": {
+        "seed": 123456789,
+        "steps": 20,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "pos": [1100, 180],
+      "size": [280, 100],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        [
+          "LATENT",
+          6,
+          0
+        ],
+        [
+          "VAE",
+          3,
+          0
+        ]
+      ],
+      "outputs": [
+        [
+          "IMAGE",
+          0,
+          7
+        ]
+      ],
+      "properties": {},
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "pos": [1420, 180],
+      "size": [280, 100],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        [
+          "IMAGE",
+          7,
+          0
+        ]
+      ],
+      "outputs": [],
+      "properties": {
+        "filename_prefix": "carbajones_personaje"
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 9,
+      "type": "EmptyLatentImage",
+      "pos": [760, 60],
+      "size": [280, 100],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        [
+          "LATENT",
+          0,
+          9
+        ]
+      ],
+      "properties": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [420, 440],
+      "size": [320, 100],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        [
+          "IMAGE",
+          0,
+          10
+        ],
+        [
+          "MASK",
+          1,
+          10
+        ]
+      ],
+      "properties": {
+        "image": ""
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 11,
+      "type": "IPAdapterModelLoader",
+      "pos": [420, 560],
+      "size": [320, 100],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        [
+          "IPADAPTER",
+          0,
+          11
+        ]
+      ],
+      "properties": {
+        "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors"
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    },
+    {
+      "id": 12,
+      "type": "IPAdapterApply",
+      "pos": [760, 300],
+      "size": [320, 100],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        [
+          "MODEL",
+          1,
+          0
+        ],
+        [
+          "IPADAPTER",
+          11,
+          0
+        ],
+        [
+          "IMAGE",
+          10,
+          0
+        ]
+      ],
+      "outputs": [
+        [
+          "MODEL",
+          0,
+          12
+        ]
+      ],
+      "properties": {
+        "weight": 0.8
+      },
+      "color": "#3a3a3a",
+      "serialize_as_objects": true,
+      "version": "0.1.0"
+    }
+  ],
+  "links": [
+    [0, 1, 0, 6, 0, "MODEL"],
+    [1, 2, 0, 4, 0, "CONDITIONING"],
+    [2, 2, 1, 5, 0, "CONDITIONING"],
+    [3, 3, 0, 7, 1, "VAE"],
+    [4, 4, 0, 6, 1, "CONDITIONING"],
+    [5, 5, 0, 6, 2, "CONDITIONING"],
+    [6, 9, 0, 6, 3, "LATENT"],
+    [7, 6, 0, 7, 0, "LATENT"],
+    [8, 7, 0, 8, 0, "IMAGE"],
+    [9, 10, 0, 12, 2, "IMAGE"],
+    [10, 11, 0, 12, 1, "IPADAPTER"],
+    [11, 12, 0, 6, 0, "MODEL"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {}
+}

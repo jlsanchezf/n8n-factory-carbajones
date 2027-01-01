@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+###############################################################################
+# setup_vultr_diffusers.sh — Configuración mínima en Vultr para SDXL 1.0 + diffusers
+#
+# Uso:
+#   bash scripts/setup_vultr_diffusers.sh
+#
+# Requisitos previos:
+#   - Ubuntu 22.04/24.04 LTS con NVIDIA y CUDA
+#   - Acceso sudo
+#   - Variable de entorno HF_TOKEN con tu token de Hugging Face
+###############################################################################
+set -euo pipefail
+
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_DIR"
+
+echo "============================================================"
+echo "  CONFIGURACIÓN VULTR — CARBAJONES (SDXL 1.0 + diffusers)"
+echo "============================================================"
+echo ""
+
+# -----------------------------------------------------------------------------
+# 0. Verificar requisitos
+# -----------------------------------------------------------------------------
+echo "[0/5] Verificando requisitos del sistema..."
+
+if ! command -v nvidia-smi &>/dev/null; then
+    echo "ERROR: nvidia-smi no encontrado. ¿Está instalada la GPU NVIDIA y los drivers CUDA?"
+    exit 1
+fi
+
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1
+
+if ! command -v python3 &>/dev/null; then
+    echo "ERROR: python3 no encontrado."
+    exit 1
+fi
+
+python3 --version
+
+if [ -z "${HF_TOKEN:-}" ] && [ ! -f "$HOME/.huggingface/token" ]; then
+    echo "ERROR: No se encontró HF_TOKEN ni $HOME/.huggingface/token"
+    echo ""
+    echo "Configura tu token antes de ejecutar este script:"
+    echo "  export HF_TOKEN=tu_token_de_huggingface"
+    exit 1
+fi
+
+echo ""
+
+# -----------------------------------------------------------------------------
+# 1. Instalar dependencias del sistema (esperando locks de apt/dpkg)
+# -----------------------------------------------------------------------------
+echo "[1/5] Instalando dependencias del sistema..."
+
+for i in $(seq 1 60); do
+    if ! fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 && \
+       ! fuser /var/lib/apt/lists/lock >/dev/null 2>&1; then
+        break
+    fi
+    echo "  Esperando a que se libere el lock de apt/dpkg (intento $i/60)..."
+    sleep 10
+done
+
+if fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || \
+   fuser /var/lib/apt/lists/lock >/dev/null 2>&1; then
+    echo "ERROR: No se pudieron liberar los locks de apt/dpkg después de 10 minutos."
+    exit 1
+fi
+
+sudo apt-get update -y
+sudo apt-get install -y \
+    python3 python3-pip python3-venv python3-dev \
+    git curl wget build-essential \
+    libgl1-mesa-glx libglib2.0-0 \
+    ffmpeg imagemagick
+
+echo ""
+
+# -----------------------------------------------------------------------------
+# 2. Crear entorno virtual e instalar dependencias Python
+# -----------------------------------------------------------------------------
+echo "[2/5] Creando entorno virtual e instalando dependencias Python..."
+
+if [ ! -d "venv" ]; then
+    python3 -m venv venv
+fi
+
+# shellcheck disable=SC1091
+source venv/bin/activate
+
+pip install --upgrade pip
+
+pip install --no-cache-dir \
+    torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124 \
+    diffusers \
+    transformers \
+    accelerate \
+    pillow \
+    safetensors \
+    "huggingface_hub[cli]" \
+    requests \
+    tqdm \
+    pyarrow \
+    pandas \
+    numpy
+
+echo ""
+
+# -----------------------------------------------------------------------------
+# 3. Descargar modelo SDXL 1.0 desde Hugging Face
+# -----------------------------------------------------------------------------
+echo "[3/5] Descargando modelo SDXL 1.0 desde Hugging Face..."
+
+MODEL_DIR="$PROJECT_DIR/models/sdxl-base-1.0"
+mkdir -p "$MODEL_DIR"
+
+if [ ! -f "$MODEL_DIR/model_index.json" ]; then
+    echo "  Descargando stabilityai/stable-diffusion-xl-base-1.0 (~7 GB)..."
+    HF_TOKEN="${HF_TOKEN}" huggingface-cli download stabilityai/stable-diffusion-xl-base-1.0 \
+        --local-dir "$MODEL_DIR" \
+        --local-dir-use-symlinks False \
+        --token "$HF_TOKEN"
+else
+    echo "  Modelo SDXL 1.0 ya existe, saltando descarga."
+fi
+
+echo ""
+
+# -----------------------------------------------------------------------------
+# 4. Crear directorios de trabajo
+# -----------------------------------------------------------------------------
+echo "[4/5] Creando directorios de trabajo..."
+
+mkdir -p "$PROJECT_DIR/images/output"
+mkdir -p "$PROJECT_DIR/images/input"
+mkdir -p "$PROJECT_DIR/images/input/referencias"
+mkdir -p "$PROJECT_DIR/models/lora"
+mkdir -p "$PROJECT_DIR/scripts"
+mkdir -p "$PROJECT_DIR/logs"
+
+echo ""
+
+# -----------------------------------------------------------------------------
+# 5. Crear archivo .env si no existe
+# -----------------------------------------------------------------------------
+echo "[5/5] Configurando archivo .env..."
+
+if [ ! -f "$PROJECT_DIR/.env" ]; then
+    cat > "$PROJECT_DIR/.env" << ENVEOF
+MODEL_PATH=$MODEL_DIR
+OUTPUT_DIR=$PROJECT_DIR/images/output
+INPUT_DIR=$PROJECT_DIR/images/input
+REFERENCIAS_DIR=$PROJECT_DIR/images/input/referencias
+LORA_DIR=$PROJECT_DIR/models/lora
+DEVICE=cuda
+DTYPE=float16
+HF_TOKEN=$HF_TOKEN
+ENVEOF
+    echo "  .env creado con rutas del proyecto"
+else
+    echo "  .env ya existe, sin cambios."
+fi
+
+echo ""
+echo "============================================================"
+echo "  CONFIGURACIÓN COMPLETADA — VULTR + SDXL 1.0 + diffusers"
+echo "============================================================"
+echo ""
+echo "Para generar imágenes de un personaje:"
+echo "  python3 scripts/generate_sdxl.py P001 --views frontal,perfil,cuerpo_entero"
+echo ""
+echo "Nota: Para acceder a la máquina, usa túnel SSH si es necesario."
+echo ""

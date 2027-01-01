@@ -103,8 +103,14 @@ def load_pipeline(model_path: str, device: str, dtype: torch.dtype,
 
     if use_ip_adapter:
         if ip_adapter_path and os.path.exists(ip_adapter_path):
-            log(f"Cargando IP-Adapter desde {ip_adapter_path}...")
-            pipe.load_ip_adapter(ip_adapter_path)
+            ip_adapter_dir = os.path.dirname(ip_adapter_path)
+            ip_adapter_weight = os.path.basename(ip_adapter_path)
+            log(f"Cargando IP-Adapter desde {ip_adapter_dir} (peso: {ip_adapter_weight})...")
+            pipe.load_ip_adapter(
+                pretrained_model_name_or_path=ip_adapter_dir,
+                subfolder="",
+                weight_name=ip_adapter_weight,
+            )
             log("IP-Adapter cargado.")
         else:
             log(f"ADVERTENCIA: IP-Adapter no encontrado en {ip_adapter_path}. Generando sin referencia.")

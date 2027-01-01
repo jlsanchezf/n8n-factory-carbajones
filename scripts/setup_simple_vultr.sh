@@ -55,14 +55,22 @@ pip install -r requirements.txt
 echo "[5/7] Instalando huggingface_hub (con CLI)..."
 pip install --upgrade "huggingface_hub[cli]"
 
-if [ ! -f "$HOME/.huggingface/token" ]; then
+# Configurar autenticación de Hugging Face (no interactivo para ejecución remota)
+if [ -n "${HF_TOKEN:-}" ]; then
+    mkdir -p "$HOME/.huggingface"
+    echo "$HF_TOKEN" > "$HOME/.huggingface/token"
+    chmod 600 "$HOME/.huggingface/token"
+    echo "  Token de Hugging Face configurado desde variable HF_TOKEN"
+elif [ -f "$HOME/.huggingface/token" ]; then
+    echo "  Token de Hugging Face encontrado en $HOME/.huggingface/token"
+else
     echo ""
     echo "================================================================"
-    echo "  NECESITAS AUTENTICARTE EN HUGGING FACE (una sola vez)"
+    echo "  NECESITAS CONFIGURAR TU TOKEN DE HUGGING FACE"
     echo "================================================================"
     echo ""
-    echo "Ejecuta este comando y escribe tu token:"
-    echo "  huggingface-cli login"
+    echo "Opción 1 (recomendado en máquina remata): export HF_TOKEN=tu_token"
+    echo "Opción 2: huggingface-cli login"
     echo ""
     echo "Luego vuelve a ejecutar este script: bash scripts/setup_simple_vultr.sh"
     echo ""
@@ -106,7 +114,3 @@ echo "Inicia ComfyUI:"
 echo "  cd comfyui && source venv/bin/activate && python3 main.py --listen 127.0.0.1 --port 8188"
 echo ""
 echo "Luego abre http://localhost:8188 (vía túnel SSH)"
-SCRIPT
-
-chmod +x /home/ubuntu/proyectos/carbajones/scripts/setup_simple_vultr.sh
-echo "Script escrito correctamente"

@@ -53,9 +53,13 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 pip install -r requirements.txt
 
 echo "[5/7] Instalando huggingface_hub y verificando autenticación..."
-pip install huggingface_hub 2>/dev/null || true
+pip install huggingface_hub
 
-# Verificar si existe token de HF
+if ! command -v huggingface-cli &>/dev/null; then
+    echo "ERROR: huggingface-cli no disponible tras instalar huggingface_hub"
+    exit 1
+fi
+
 if [ ! -f "$HOME/.huggingface/token" ]; then
     echo ""
     echo "================================================================"
@@ -109,4 +113,4 @@ echo "Luego abre http://localhost:8188 (vía túnel SSH)"
 SCRIPT
 
 chmod +x /home/ubuntu/proyectos/carbajones/scripts/setup_simple_vultr.sh
-echo "Script actualizado: scripts/setup_simple_vultr.sh"
+echo "Script escrito correctamente"

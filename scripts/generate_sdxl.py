@@ -33,12 +33,12 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 JSON_DIR = PROJECT_DIR / "poc" / "poc-1-carbajones" / "personajes_json"
 OUTPUT_DIR = PROJECT_DIR / "images" / "output"
 
-# Prompt maestro STYLE_LOCK (estilo cómic europeo / bande dessinée / Pachetoons)
+# Prompt maestro STYLE_LOCK (estilo Pachtoons / cómic español expresivo)
 # NOTA: CLIP (codificador de texto de SDXL) acepta máximo 77 tokens. Este prompt
 # debe mantenerse corto para no ser truncado y perder el estilo.
 STYLE_LOCK = (
-    "European comic book style, bold ink linework, flat cel shading, "
-    "transparent background, no scenery, no text, no borders"
+    "Pachetoons style, Spanish comic, bold black outlines, flat colors, "
+    "white background, expressive characters, no scenery, no text, no borders"
 )
 
 NEGATIVE_CONSTRAINTS = (

@@ -102,18 +102,18 @@ def load_pipeline(model_path: str, device: str, dtype: torch.dtype,
     pipe = pipe.to(device)
 
     if use_ip_adapter:
-        if ip_adapter_path and os.path.exists(ip_adapter_path):
-            ip_adapter_dir = os.path.dirname(ip_adapter_path)
-            ip_adapter_weight = os.path.basename(ip_adapter_path)
-            log(f"Cargando IP-Adapter desde {ip_adapter_dir} (peso: {ip_adapter_weight})...")
+        log("Cargando IP-Adapter desde Hugging Face (h94/IP-Adapter)...")
+        try:
             pipe.load_ip_adapter(
-                ip_adapter_dir,
-                subfolder="",
-                weight_name=ip_adapter_weight,
+                "h94/IP-Adapter",
+                subfolder="sdxl_models",
+                weight_name="ip-adapter-plus_sdxl_vit-h.safetensors",
             )
-            log("IP-Adapter cargado.")
-        else:
-            log(f"ADVERTENCIA: IP-Adapter no encontrado en {ip_adapter_path}. Generando sin referencia.")
+            log("IP-Adapter cargado correctamente desde HF.")
+        except Exception as e:
+            log(f"ADVERTENCIA: No se pudo cargar IP-Adapter desde HF: {e}")
+            log("Generando sin IP-Adapter.")
+            use_ip_adapter = False
 
     log("Modelo SDXL cargado.")
     return pipe

@@ -52,13 +52,8 @@ pip install --upgrade pip
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 
-echo "[5/7] Instalando huggingface_hub y verificando autenticación..."
-pip install huggingface_hub
-
-if ! command -v huggingface-cli &>/dev/null; then
-    echo "ERROR: huggingface-cli no disponible tras instalar huggingface_hub"
-    exit 1
-fi
+echo "[5/7] Instalando huggingface_hub (con CLI)..."
+pip install --upgrade "huggingface_hub[cli]"
 
 if [ ! -f "$HOME/.huggingface/token" ]; then
     echo ""

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 ###############################################################################
-# setup_vultr_diffusers.sh — Configuración mínima en Vultr para SDXL 1.0 + diffusers
+# setup_vultr_diffusers.sh — Configuración mínima en Vultr para SDXL 1.0 + diffusers + IP-Adapter
 #
 # Uso:
 #   bash scripts/setup_vultr_diffusers.sh
@@ -16,14 +16,14 @@ PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
 echo "============================================================"
-echo "  CONFIGURACIÓN VULTR — CARBAJONES (SDXL 1.0 + diffusers)"
+echo "  CONFIGURACIÓN VULTR — CARBAJONES (SDXL 1.0 + diffusers + IP-Adapter)"
 echo "============================================================"
 echo ""
 
 # -----------------------------------------------------------------------------
 # 0. Verificar requisitos
 # -----------------------------------------------------------------------------
-echo "[0/5] Verificando requisitos del sistema..."
+echo "[0/6] Verificando requisitos del sistema..."
 
 if ! command -v nvidia-smi &>/dev/null; then
     echo "ERROR: nvidia-smi no encontrado. ¿Está instalada la GPU NVIDIA y los drivers CUDA?"
@@ -52,7 +52,7 @@ echo ""
 # -----------------------------------------------------------------------------
 # 1. Instalar dependencias del sistema (esperando locks de apt/dpkg)
 # -----------------------------------------------------------------------------
-echo "[1/5] Instalando dependencias del sistema..."
+echo "[1/6] Instalando dependencias del sistema..."
 
 for i in $(seq 1 60); do
     if ! fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 && \
@@ -89,7 +89,7 @@ echo ""
 # -----------------------------------------------------------------------------
 # 2. Crear entorno virtual e instalar dependencias Python
 # -----------------------------------------------------------------------------
-echo "[2/5] Creando entorno virtual e instalando dependencias Python..."
+echo "[2/6] Creando entorno virtual e instalando dependencias Python..."
 
 if [ ! -d "venv" ]; then
     python3 -m venv venv
@@ -123,7 +123,7 @@ echo ""
 # -----------------------------------------------------------------------------
 # 3. Descargar modelo SDXL 1.0 desde Hugging Face
 # -----------------------------------------------------------------------------
-echo "[3/5] Descargando modelo SDXL 1.0 desde Hugging Face..."
+echo "[3/6] Descargando modelo SDXL 1.0 desde Hugging Face..."
 
 MODEL_DIR="$PROJECT_DIR/models/sdxl-base-1.0"
 mkdir -p "$MODEL_DIR"
@@ -147,9 +147,43 @@ fi
 echo ""
 
 # -----------------------------------------------------------------------------
+# 3.5. Descargar IP-Adapter para SDXL (consistencia de personajes)
+# -----------------------------------------------------------------------------
+echo "[3.5/6] Descargando IP-Adapter para SDXL..."
+
+IP_ADAPTER_DIR="$PROJECT_DIR/models/ip-adapter"
+mkdir -p "$IP_ADAPTER_DIR"
+
+IP_ADAPTER_FILE="$IP_ADAPTER_DIR/ip-adapter-plus_sdxl_vit-h.safetensors"
+
+if [ ! -f "$IP_ADAPTER_FILE" ]; then
+    echo "  Descargando ip-adapter-plus_sdxl_vit-h.safetensors (~1.5 GB)..."
+    HF_TOKEN="${HF_TOKEN}" python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id='h94/IP-Adapter',
+    local_dir='$IP_ADAPTER_DIR',
+    local_dir_use_symlinks=False,
+    token='$HF_TOKEN',
+    allow_patterns=['sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors'],
+)
+print('Descarga completada')
+"
+    # Mover el archivo desde sdxl_models/ al directorio raíz de ip-adapter/
+    if [ -f "$IP_ADAPTER_DIR/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors" ]; then
+        mv "$IP_ADAPTER_DIR/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors" "$IP_ADAPTER_FILE"
+        rmdir "$IP_ADAPTER_DIR/sdxl_models" 2>/dev/null || true
+    fi
+else
+    echo "  IP-Adapter ya existe, saltando descarga."
+fi
+
+echo ""
+
+# -----------------------------------------------------------------------------
 # 4. Crear directorios de trabajo
 # -----------------------------------------------------------------------------
-echo "[4/5] Creando directorios de trabajo..."
+echo "[4/6] Creando directorios de trabajo..."
 
 mkdir -p "$PROJECT_DIR/images/output"
 mkdir -p "$PROJECT_DIR/images/input"
@@ -163,11 +197,12 @@ echo ""
 # -----------------------------------------------------------------------------
 # 5. Crear archivo .env si no existe
 # -----------------------------------------------------------------------------
-echo "[5/5] Configurando archivo .env..."
+echo "[5/6] Configurando archivo .env..."
 
 if [ ! -f "$PROJECT_DIR/.env" ]; then
     cat > "$PROJECT_DIR/.env" << ENVEOF
 MODEL_PATH=$MODEL_DIR
+IP_ADAPTER_PATH=$IP_ADAPTER_FILE
 OUTPUT_DIR=$PROJECT_DIR/images/output
 INPUT_DIR=$PROJECT_DIR/images/input
 REFERENCIAS_DIR=$PROJECT_DIR/images/input/referencias
@@ -182,12 +217,30 @@ else
 fi
 
 echo ""
+
+# -----------------------------------------------------------------------------
+# 6. Resumen
+# -----------------------------------------------------------------------------
+echo "[6/6] Resumen de rutas..."
+
+echo "  Modelo SDXL:    $MODEL_DIR"
+echo "  IP-Adapter:     $IP_ADAPTER_FILE"
+echo "  Salida:         $PROJECT_DIR/images/output"
+echo "  Referencias:    $PROJECT_DIR/images/input/referencias"
+
+echo ""
 echo "============================================================"
-echo "  CONFIGURACIÓN COMPLETADA — VULTR + SDXL 1.0 + diffusers"
+echo "  CONFIGURACIÓN COMPLETADA — VULTR + SDXL 1.0 + IP-Adapter"
 echo "============================================================"
 echo ""
-echo "Para generar imágenes de un personaje:"
+echo "Para generar imágenes de un personaje (sin referencia):"
 echo "  python3 scripts/generate_sdxl.py P001 --views frontal,perfil,cuerpo_entero"
+echo ""
+echo "Para generar imágenes de un personaje (CON referencia visual vía IP-Adapter):"
+echo "  python3 scripts/generate_sdxl.py P001 --views frontal,perfil,cuerpo_entero --reference images/input/referencias/lucas.jpg"
+echo ""
+echo "Primero sube tu imagen de referencia al VPS:"
+echo "  scp -i tu_clave lucas.jpg ubuntu@139.84.216.23:/home/ubuntu/carbajones/images/input/referencias/"
 echo ""
 echo "Nota: Para acceder a la máquina, usa túnel SSH si es necesario."
 echo ""

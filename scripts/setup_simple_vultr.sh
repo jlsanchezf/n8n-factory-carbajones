@@ -29,17 +29,19 @@ command -v python3 >/dev/null || { echo "ERROR: python3 no encontrado"; exit 1; 
 
 echo "[2/7] Instalando dependencias del sistema..."
 
-# Esperar a que se libere el lock de dpkg (unattended-upgrades puede estar ejecutándose)
+# Esperar a que se liberen los locks de apt/dpkg (unattended-upgrades o otro apt-get pueden estar ejecutándose)
 for i in $(seq 1 60); do
-    if ! fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; then
+    if ! fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 && \
+       ! fuser /var/lib/apt/lists/lock >/dev/null 2>&1; then
         break
     fi
-    echo "  Esperando a que se libere el lock de dpkg (intento $i/60)..."
+    echo "  Esperando a que se libere el lock de apt/dpkg (intento $i/60)..."
     sleep 10
 done
 
-if fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; then
-    echo "ERROR: No se pudo liberar el lock de dpkg después de 10 minutos. Intenta de nuevo más tarde."
+if fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || \
+   fuser /var/lib/apt/lists/lock >/dev/null 2>&1; then
+    echo "ERROR: No se pudieron liberar los locks de apt/dpkg después de 10 minutos. Intenta de nuevo más tarde."
     exit 1
 fi
 

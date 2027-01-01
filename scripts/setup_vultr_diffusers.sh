@@ -70,11 +70,19 @@ if fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || \
 fi
 
 sudo apt-get update -y
+
+# Dependencias críticas (siempre necesarias)
 sudo apt-get install -y \
     python3 python3-pip python3-venv python3-dev \
     git curl wget build-essential \
-    libgl1-mesa-glx libglib2.0-0 \
+    libglib2.0-0 \
     ffmpeg imagemagick
+
+# Dependencias de gráficos/OpenGL (opcionales: pueden variar por versión de Ubuntu)
+# Ubuntu 24.04 ya no tiene libgl1-mesa-glx; intentar libgl1 como alternativa
+sudo apt-get install -y libgl1 2>/dev/null || \
+    sudo apt-get install -y libgl1-mesa-glx 2>/dev/null || \
+    echo "  Advertencia: no se pudo instalar libgl1/libgl1-mesa-glx (opcional)."
 
 echo ""
 

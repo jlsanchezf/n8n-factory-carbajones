@@ -1,5 +1,8 @@
 ## Descripción
 
+PROMPT 3: Primeros Planos y Medio Cuerpo Individuales
+Este prompt sirve para generar la colección de cabezas aisladas (frente, perfil derecho, perfil izquierdo, espalda) y poses de medio cuerpo individuales.
+
 ## Prompt
 
 ```
